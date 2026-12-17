@@ -1,0 +1,79 @@
+# Learning Log: Sardi Safar
+
+My running study notes, one section per step. Read this before the demo and interviews.
+
+---
+
+## Step 0: Setup check (Thu 17 Dec 2026)
+
+**What was built**
+- Installed the tools: Git, Python 3.12, AWS CLI v2, AWS SAM CLI (VS Code was already there).
+- Signed the AWS CLI in with `aws login` and set the default region to `ap-south-1` (Mumbai).
+- Created a $5/month AWS Budgets alert (email at 80% actual spend and 100% forecast spend).
+
+**New terms**
+- **AWS account:** my own space in Amazon's cloud; everything I create lives there and is billed to it.
+- **Region:** the place where AWS keeps my resources. Each region is separate: a Lambda in Mumbai is invisible if the console is set to N. Virginia.
+- **IAM (Identity and Access Management):** AWS's system for who can do what.
+- **Root user:** the all-powerful owner login of the account. Protect it with MFA.
+- **MFA (multi-factor authentication):** a second check (a code from my phone) on top of the password.
+- **CLI (Command Line Interface):** a program I control by typing commands.
+- **Credentials:** proof of who I am. Temporary credentials expire on their own, which makes them safer.
+- **ARN (Amazon Resource Name):** AWS's unique address for anything, e.g. `arn:aws:iam::<account>:root`.
+- **AWS Budgets:** emails me when spending passes a limit. It warns; it does **not** stop spending.
+- **AWS credits:** promotional money on the account that pays for eligible usage automatically.
+
+**Files touched**
+- None in the project yet (`~/.aws/config` on my laptop got the region setting).
+
+**Commands used**
+- `winget install --id <package> -e`: install a program with Windows' package manager.
+- `aws login`: sign the CLI in through the browser and get temporary credentials.
+- `aws configure set region ap-south-1`: make Mumbai the default region for every CLI command.
+- `aws configure list`: show which credentials and region the CLI is using (keys are masked).
+- `aws sts get-caller-identity`: ask AWS "who am I?" Prints account, user ID and ARN. Changes nothing.
+- `aws budgets create-budget ...`: create the $5 budget with its email alerts.
+
+**Interview questions**
+1. *Why did you choose ap-south-1?*: It is the closest AWS region to users in north India, so requests are faster; it also has every service the project needs.
+2. *Why `aws login` instead of access keys?*: Access keys are permanent until deleted, so a leak is dangerous for a long time. `aws login` gives temporary credentials that expire within hours.
+3. *Does an AWS Budget cap your spending?*: No. It is an alarm, not a brake. It emails me so I can find and delete whatever is costing money.
+
+---
+
+## Step 1: Project skeleton (Thu 17 Dec 2026)
+
+**What was built**
+- The folder layout from CLAUDE.md, a `.gitignore`, a README stub and these two docs files.
+- A Python 3.12 virtual environment in `.venv/`.
+- A Git repository with a first commit, pushed to a public GitHub repo.
+
+**New terms**
+- **Git:** saves snapshots (commits) of the project so I can see history and undo mistakes.
+- **Repository (repo):** a project folder that Git tracks.
+- **Commit:** one saved snapshot with a message describing what changed.
+- **GitHub:** a website that keeps an online copy of the repo that others can see.
+- **Remote / push:** the remote is the GitHub copy; `git push` uploads my new commits to it.
+- **`.gitignore`:** a list of files Git must never save (secrets, build output, my venv).
+- **Virtual environment (venv):** a private Python install for one project, so packages do not mix.
+- **`.gitkeep`:** an empty placeholder file so Git saves an otherwise empty folder.
+
+**Files touched**
+- `.gitignore`: keeps secrets, build output and `.venv/` out of Git.
+- `README.md`: project pitch, disclaimer, AI tools used, status (stub for now).
+- `docs/LEARNING_LOG.md`: this study notebook.
+- `docs/INTERVIEW_PREP.md`: questions and model answers for judges and interviews.
+- `<folder>/.gitkeep`: placeholders so the empty folders appear on GitHub.
+
+**Commands used**
+- `python -m venv .venv`: create the virtual environment (run with the Python 3.12 path).
+- `.\.venv\Scripts\Activate.ps1`: switch this PowerShell window to the project's Python 3.12.
+- `git init`: turn the folder into a Git repository.
+- `git add .`: choose all changed files (except ignored ones) for the next commit.
+- `git commit -m "..."`: save the snapshot with a message.
+- `git push`: upload commits to GitHub.
+
+**Interview questions**
+1. *Why is `.venv/` in `.gitignore`?*: It is large and specific to my laptop. Anyone can rebuild it from `requirements.txt`, so only the recipe goes in Git, not the result.
+2. *Why commit small and often?*: Each commit is easy to understand and undo, and the history proves the work was done during the hackathon.
+3. *How do you keep secrets out of a public repo?*: Credentials stay in `~/.aws` on my laptop (via `aws login`), never in code. `.gitignore` blocks `.env`, `*.pem` and `*.key`, and I check `git status` before every commit.

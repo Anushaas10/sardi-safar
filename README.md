@@ -1,0 +1,34 @@
+# Sardi Safar
+
+**A winter road-trip planner for north India: find the safest time to leave, before the fog and snow find you.**
+
+> 🚧 Work in progress for the WeMakeDevs × AWS **Winter Hacks** hackathon (17–20 Dec 2026).
+> This README will be completed as features are built. Nothing is listed here until it actually works.
+
+## What it will do
+
+You enter a trip (for example Delhi to Manali) and a few possible travel days.
+Sardi Safar checks the hourly weather forecast every 20 km along the driving route,
+for the hour you would reach each point, and suggests the departure time with the
+least risk from **dense fog on the plains** and **fresh snow in the hills**.
+
+**The code decides, the AI explains, the person chooses.**
+
+⚠️ Sardi Safar gives a *risk estimate from weather forecasts*. It is **not** live road
+status. Always check official police, NHAI and IMD advisories before you travel.
+
+## Built with
+
+- AWS (services listed here as each one is added and working)
+- AWS SAM (Serverless Application Model) for infrastructure
+- Python 3.12
+- Weather data: [Open-Meteo](https://open-meteo.com/)
+
+## AI tools used
+
+- [Claude Code](https://claude.com/claude-code): coding assistant and tutor
+
+## Status
+
+- [x] Step 0: Setup
+- [x] Step 1: Project skeleton

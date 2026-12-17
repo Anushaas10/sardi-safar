@@ -1,0 +1,28 @@
+# .gitignore lists files and folders Git must NEVER save or upload.
+# Anything that is secret, auto-generated, or specific to this laptop goes here.
+
+# --- Secrets: never commit these ---
+.env
+.env.*
+*.pem
+*.key
+
+# --- Python: auto-generated files ---
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- Our private Python install for this project (rebuilt from requirements.txt) ---
+.venv/
+
+# --- AWS SAM: build output (recreated by `sam build` every time) ---
+.aws-sam/
+
+# --- Test audio from the Polly check script ---
+spikes/*.mp3
+
+# --- Editor and operating-system clutter ---
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
