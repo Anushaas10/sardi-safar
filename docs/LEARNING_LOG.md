@@ -226,3 +226,36 @@ My running study notes, one section per step. Read this before the demo and inte
 1. *Why does each function have its own role?*: If one function is misused, it can only do its own small job. The route function cannot read data or send email.
 2. *Why create the boto3 client outside the handler?*: Lambda keeps the program in memory between calls, so the client and its connection are reused and later calls are faster.
 3. *Why split the points into batches?*: The workflow can fetch weather for several batches at the same time, which makes the app faster.
+
+---
+
+## Step 6: Weather function and ForecastCache table (Fri 18 Dec 2026)
+
+**What was built**
+- A Lambda that gets hourly weather for up to 10 points from Open-Meteo, live or from the past.
+- A DynamoDB table that keeps live forecasts for 1 hour and replay forecasts for 30 days.
+- Measured in the cloud for Delhi to Manali (27 points, 3 batches at once): 2.87 s the first time, 0.05 s from the cache.
+
+**New terms**
+- **DynamoDB:** AWS's fast key-value database. I look up an item by its key.
+- **Partition key:** the key that finds an item. Ours is `pk`, e.g. `live#28.63,77.22#2026-12-19#2026-12-22`.
+- **Cache:** a saved copy, so we do not have to ask again.
+- **TTL (time to live):** the time after which DynamoDB deletes an item by itself. It can be late, so my code checks the time too.
+- **BatchGetItem:** reads up to 100 items in one request.
+- **Consistent read:** a read that always sees the newest saved data.
+- **On-demand (PAY_PER_REQUEST):** pay per read and write, with no fixed cost.
+
+**Files touched**
+- `backend/src/core/weather.py`: asks Open-Meteo for the weather.
+- `backend/src/forecast_cache.py`: reads and saves forecasts in DynamoDB.
+- `backend/src/handlers/fetch_forecast.py`: the Lambda that joins the two.
+- `backend/tests/test_weather.py`, `backend/tests/test_fetch_forecast.py`: tests with fake weather and a fake database.
+- `backend/template.yaml`: adds the table, the function and its permissions.
+
+**Commands used**
+- `sam build` then `sam deploy`: package and update the stack.
+
+**Interview questions**
+1. *Why store forecasts in DynamoDB instead of passing them through the workflow?*: Step Functions carries at most 256 KB between steps. Lucknow to Srinagar has 65 points at about 8 KB each for 5 days, roughly 520 KB. So only the keys travel.
+2. *Why check the expiry time in code when TTL exists?*: DynamoDB can delete expired items days late. The check makes sure I never use an old forecast.
+3. *Why keep live forecasts for only 1 hour?*: Forecasts are updated during the day. Past weather does not change, so replay data can stay for 30 days.

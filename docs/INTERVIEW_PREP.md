@@ -60,3 +60,14 @@ A: Each Lambda function has its own role. The route function may call `geo-route
 
 **Q: How do you test code that calls AWS?**
 A: Unit tests use a fake client, so they are fast, free and can create rare cases such as "no route found". Then I run the real function in the cloud.
+
+## Weather data and DynamoDB
+
+**Q: Why do forecasts go into DynamoDB instead of through the workflow?**
+A: Step Functions carries at most 256 KB between steps. A 65-point trip over 5 days is roughly 520 KB of weather, so I store it in DynamoDB and pass only the keys.
+
+**Q: What did caching give you?**
+A: For Delhi to Manali, fetching the weather took 2.87 seconds the first time and 0.05 seconds from the cache. It also means fewer requests to a free weather service.
+
+**Q: Why DynamoDB and not a SQL database?**
+A: I only ever look up items by key, which is what DynamoDB does best. It has no server to run, no fixed cost, and deletes old items with TTL.

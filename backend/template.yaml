@@ -54,6 +54,39 @@ Resources:
               Action: geo-routes:CalculateRoutes
               Resource: !Sub "arn:${AWS::Partition}:geo-routes:${AWS::Region}::provider/default"
 
+  # Saved weather: one item per place and date range.
+  ForecastCache:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST # no fixed cost; pay only for reads and writes
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S # text
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH # the partition key
+      TimeToLiveSpecification:
+        AttributeName: expires_at # DynamoDB deletes items after this time
+        Enabled: true
+
+  # Workflow step 2: weather for one batch of points, saved in ForecastCache.
+  FetchForecastFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers/fetch_forecast.handler
+      Timeout: 30
+      Environment:
+        Variables:
+          FORECAST_TABLE: !Ref ForecastCache
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:BatchGetItem
+                - dynamodb:BatchWriteItem
+              Resource: !GetAtt ForecastCache.Arn
+
 # Values printed after a deploy.
 Outputs:
   ApiUrl:
