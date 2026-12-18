@@ -5,6 +5,8 @@
 > 🚧 Work in progress for the WeMakeDevs × AWS **Winter Hacks** hackathon (17–20 Dec 2026).
 > This README will be completed as features are built. Nothing is listed here until it actually works.
 
+**Try it live:** https://main.d2j6kr5crptzrl.amplifyapp.com
+
 ## What it will do
 
 You enter a trip (for example Delhi to Manali) and a few possible travel days.
@@ -19,7 +21,7 @@ status. Always check official police, NHAI and IMD advisories before you travel.
 
 ## Built with
 
-- AWS Lambda, Amazon API Gateway, Amazon Location Service, Amazon DynamoDB and AWS Step Functions (more services listed as each one is added and working)
+- AWS Lambda, Amazon API Gateway, Amazon Location Service, Amazon DynamoDB, AWS Step Functions and AWS Amplify Hosting (more services listed as each one is added and working)
 - AWS SAM (Serverless Application Model) for infrastructure
 - Python 3.12
 - Weather data: [Open-Meteo](https://open-meteo.com/)
@@ -38,3 +40,4 @@ status. Always check official police, NHAI and IMD advisories before you travel.
 - [x] Step 5: Driving route in 20 km points
 - [x] Step 6: Hourly weather with a DynamoDB cache
 - [x] Step 7: Step Functions workflow that plans a full trip
+- [x] Step 8: Web page in English and Hindi, live on AWS Amplify

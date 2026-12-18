@@ -307,7 +307,7 @@ My running study notes, one section per step. Read this before the demo and inte
 **What was built**
 - A phone-first page in English and Hindi: trip form, answer card, departure times, road strip, riskiest stretches, checklist and disclaimer.
 - It calls the live API, asks every 2 seconds until the plan is ready, and shows clear messages when something fails.
-- `amplify.yml`, so AWS Amplify can publish the `frontend/` folder.
+- The page is online with AWS Amplify Hosting: https://main.d2j6kr5crptzrl.amplifyapp.com
 
 **New terms**
 - **HTML / CSS / JavaScript:** what is on the page / how it looks / what it does.
@@ -316,7 +316,7 @@ My running study notes, one section per step. Read this before the demo and inte
 - **DOM:** the browser's live version of the page, which JavaScript can change.
 - **Phone-first (responsive):** designed for a small screen, then stretched for bigger ones.
 - **Accessibility:** making the page work for everyone, including people who use a keyboard or a screen reader.
-- **Amplify Hosting:** AWS's service that publishes a website from GitHub on every push.
+- **Amplify Hosting:** AWS's service for publishing websites. It can follow a GitHub repo, or take a direct upload as we do.
 
 **Files touched**
 - `frontend/index.html`: the parts of the page.
@@ -324,10 +324,11 @@ My running study notes, one section per step. Read this before the demo and inte
 - `frontend/strings.js`: every word in English and Hindi.
 - `frontend/app.js`: sends the trip, waits, and shows the result.
 - `frontend/config.js`: the address of the API.
-- `amplify.yml`: tells Amplify which folder to publish.
+- `scripts/publish_frontend.py`: uploads the page to Amplify.
 
 **Commands used**
 - `python -m http.server 5500 --directory frontend`: open the page on my laptop at http://localhost:5500.
+- `python scripts/publish_frontend.py`: put the newest page online.
 
 **Interview questions**
 1. *How does the page know when the plan is ready?*: It asks `GET /trips/{id}` every 2 seconds until the status is DONE or FAILED. It forgives a few bad replies and gives up after 90 seconds.
