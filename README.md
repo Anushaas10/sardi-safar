@@ -5,6 +5,8 @@
 > 🚧 Work in progress for the WeMakeDevs × AWS **Winter Hacks** hackathon (17–20 Dec 2026).
 > This README will be completed as features are built. Nothing is listed here until it actually works.
 
+**Team:** Rajai Coders
+
 **Try it live:** https://main.d2j6kr5crptzrl.amplifyapp.com
 
 ## What it will do
