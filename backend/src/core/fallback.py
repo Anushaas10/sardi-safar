@@ -15,6 +15,9 @@ HINDI_CITIES = {
     "Mussoorie": "मसूरी", "Nainital": "नैनीताल", "Shimla": "शिमला", "Kufri": "कुफरी",
     "Manali": "मनाली", "Solang Valley": "सोलंग घाटी", "Dharamshala": "धर्मशाला",
     "Srinagar": "श्रीनगर", "Gulmarg": "गुलमर्ग",
+    # Places along the road, not only the cities in the form.
+    "New Delhi": "नई दिल्ली", "Ghaziabad": "ग़ाज़ियाबाद", "Sonipat": "सोनीपत", "Karnal": "करनाल",
+    "Mohali": "मोहाली", "Mandi": "मंडी", "Kullu": "कुल्लू",
 }
 HINDI_DAYS = ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"]
 HINDI_MONTHS = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई",

@@ -32,6 +32,9 @@ Resources:
         "POST /trips":
           ThrottlingRateLimit: 1
           ThrottlingBurstLimit: 5
+        "POST /trips/{id}/speak":
+          ThrottlingRateLimit: 1
+          ThrottlingBurstLimit: 5
 
   # Replies "ok", so we can check that the basics work.
   HealthFunction:
@@ -210,6 +213,32 @@ Resources:
             ApiId: !Ref Api
             Path: /trips/{id}
             Method: GET
+
+  # POST /trips/{id}/speak: the Hindi summary as sound, from Amazon Polly.
+  SpeakFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers/speak.handler
+      Timeout: 25
+      Environment:
+        Variables:
+          TRIPS_TABLE: !Ref TripsTable
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:GetItem
+              Resource: !GetAtt TripsTable.Arn
+            - Effect: Allow
+              Action: polly:SynthesizeSpeech
+              Resource: "*" # voices have no address of their own to name here
+      Events:
+        Speak:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /trips/{id}/speak
+            Method: POST
 
   # Lets the web page load the background map. Every visitor's browser can see
   # this key, so it only works for map tiles, and only from our own page.

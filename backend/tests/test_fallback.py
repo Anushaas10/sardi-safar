@@ -52,4 +52,4 @@ def test_hindi_time_of_day(hour, text):
 
 def test_every_preset_city_has_a_hindi_name():
     cities = json.loads((Path(fallback.__file__).parent / "cities.json").read_text(encoding="utf-8"))
-    assert {city["name"] for city in cities} == set(fallback.HINDI_CITIES)
+    assert {city["name"] for city in cities} <= set(fallback.HINDI_CITIES)

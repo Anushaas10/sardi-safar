@@ -142,6 +142,17 @@ select, input[type="date"] {
 .facts dt { color: var(--soft-ink); }
 .facts dd { margin: 0; font-weight: 600; }
 
+/* --- Listen in Hindi --- */
+.listen { margin-top: 1rem; }
+.listen button {
+  min-height: 3rem; padding: 0 1.25rem; border: 1px solid var(--sign); border-radius: .5rem;
+  background: var(--paper); color: var(--sign); font: inherit; font-weight: 600; cursor: pointer;
+}
+.listen button:hover { background: #e3f1ea; }
+.listen button:disabled { color: var(--soft-ink); border-color: var(--line); cursor: wait; }
+.listen audio { display: block; width: 100%; }
+.listen .help:empty { display: none; }
+
 /* --- Best-day grid --- */
 .day + .day { margin-top: 1rem; }
 .day h3 { margin: 0 0 .4rem; }

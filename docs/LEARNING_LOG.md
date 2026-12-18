@@ -471,3 +471,27 @@ Claude Code collected the 49 rows and checked them against the source text befor
 **Interview questions**
 1. *Is 95% your accuracy?*: No. It is the share of danger reports where we gave at least a medium warning. High risk was shown for 58%, and false alarms are counted separately.
 2. *Why not tune the rules to score higher?*: I would be fitting them to the same days I test on. The number would look better and mean less.
+
+---
+
+## Step 11: Listen in Hindi (Fri 18 Dec 2026)
+
+**What was built**
+- A button that reads the trip's Hindi summary aloud with Amazon Polly.
+- Places along the road, such as Karnal and Mandi, now appear in Hindi in the summary.
+
+**New terms**
+- **Amazon Polly:** AWS's service that turns text into speech. We use the neural voice Kajal.
+- **Base64:** a way to write sound or pictures as plain letters, so they fit inside JSON.
+
+**Files touched**
+- `backend/src/handlers/speak.py`: finds the trip, sends its summary to Polly and returns the sound.
+- `backend/tests/test_speak.py`: 6 tests with a fake Polly.
+- `backend/template.yaml`: the new function, its address and its two permissions.
+- `backend/src/core/fallback.py`: more Hindi place names.
+- `frontend/`: the button, the player and their words.
+
+**Interview questions**
+1. *Why does the page send only the trip id, and not the text?*: If anyone could send text, strangers could use our Polly account for free. We only read summaries we saved ourselves.
+2. *What if Polly fails?*: The visitor sees a short message and can still read the summary. The technical reason goes to the logs.
+3. *Why show a player after loading?*: Some phones block sound that starts by itself, so there must be a play button.

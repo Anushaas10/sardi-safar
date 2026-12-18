@@ -11,6 +11,7 @@ const FIRST_REPLAY_DAY = "2025-11-01"; // the API refuses older days
 const FOGGY_DAY = "2025-12-30";        // a good first day to replay
 
 let lang = "en";
+let lastTripId = null;       // needed to ask for the spoken summary
 let lastResult = null;       // kept so we can redraw when the language changes
 let waitingTimer = null;
 let backtest = null;         // measured results, from backtest.json
@@ -26,6 +27,39 @@ function make(tag, text = "", className = "") {
   element.textContent = text;
   if (className) element.className = className;
   return element;
+}
+
+// Forget the sound of the last trip.
+function resetVoice() {
+  $("voice").pause();
+  $("voice").removeAttribute("src");
+  $("voice").hidden = true;
+  $("listen").hidden = false;
+  $("listen").disabled = false;
+  $("listen-error").textContent = "";
+}
+
+// Ask for the Hindi summary as sound, and play it.
+async function onListen() {
+  const tripId = lastTripId;
+  $("listen").disabled = true;
+  $("listen").textContent = words().listenWait;
+  $("listen-error").textContent = "";
+  try {
+    const reply = await callApi(`/trips/${tripId}/speak`, { method: "POST" });
+    if (reply.status !== 200) throw new Error("status " + reply.status);
+    if (tripId !== lastTripId) return; // a newer trip was started meanwhile
+    $("voice").src = "data:audio/mpeg;base64," + reply.body.audio_base64;
+    $("voice").hidden = false;
+    $("listen").hidden = true;
+    // Some phones block automatic sound. The play button is there for them.
+    await $("voice").play().catch(() => {});
+  } catch {
+    if (tripId === lastTripId) $("listen-error").textContent = words().listenError;
+  } finally {
+    $("listen").disabled = false;
+    $("listen").textContent = words().listen;
+  }
 }
 
 // Today in India plus some days, as "2026-12-29", wherever the visitor is.
@@ -324,6 +358,8 @@ async function onSubmit(event) {
   $("result").hidden = true;
   $("how").hidden = true;
   lastResult = null;
+  lastTripId = null;
+  resetVoice();
   showWaiting(true);
   try {
     const tripId = await startTrip({
@@ -337,6 +373,7 @@ async function onSubmit(event) {
       mode: chosenMode(),
     });
     lastResult = await waitForTrip(tripId);
+    lastTripId = tripId;
     showResult(lastResult);
     $("answer").focus({ preventScroll: true }); // screen readers start at the answer
     $("answer").scrollIntoView({ block: "start" });
@@ -356,6 +393,7 @@ async function setUp() {
     button.addEventListener("click", () => setLanguage(button.dataset.lang));
   });
 
+  $("listen").addEventListener("click", onListen);
   setDates(true);
   document.querySelectorAll("input[name=mode]").forEach((radio) => radio.addEventListener("change", () => setDates(true)));
   $("days").addEventListener("change", () => setDates(false));
