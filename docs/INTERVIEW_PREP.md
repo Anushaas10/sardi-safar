@@ -96,3 +96,9 @@ A: It sends the trip, gets an id back, then asks every 2 seconds until the statu
 
 **Q: How did you make the page accessible?**
 A: Large text, strong contrast, keyboard focus outlines, screen-reader messages, and a word and symbol next to every colour. It also works fully in Hindi.
+
+**Q: How does the map work, and what if it fails?**
+A: Amazon Location supplies the map tiles and MapLibre draws the route on top, coloured by risk. If anything fails, the map hides and the answer still shows.
+
+**Q: Your map key is visible in the browser. Is that a problem?**
+A: Web map keys always are. Mine only loads map tiles, checks the page's address, and expires. The address check can be faked, so I also have a budget alert.

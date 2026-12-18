@@ -139,6 +139,31 @@ function showResult(result) {
   showStrip(result.strip);
   showWorst(result.worst);
   showChecklist(result.checklist);
+  showLinks(result);
+  showMap(result); // in map.js; hides itself if the map is not available
+}
+
+// Temperature range, and links that open other apps with this trip filled in.
+function showLinks({ trip, strip, summary }) {
+  const temps = strip.map((point) => point.temp).filter((temp) => temp !== undefined);
+  $("temperatures").textContent = temps.length ? words().temperatures(Math.min(...temps), Math.max(...temps)) : "";
+
+  const search = (text) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(text);
+  const route = new URLSearchParams({
+    api: 1, origin: trip.origin + ", India", destination: trip.destination + ", India", travelmode: "driving",
+  });
+  const place = placeText(trip.destination);
+  const links = [
+    [words().linkRoute, "https://www.google.com/maps/dir/?" + route],
+    [words().linkHotels(place), search(`hotels in ${trip.destination}, India`)],
+    [words().linkVisit(place), search(`tourist attractions in ${trip.destination}, India`)],
+    [words().linkShare, "https://wa.me/?text=" + encodeURIComponent(`${summary[lang]} ${location.origin}`)],
+  ];
+  $("links").replaceChildren(...links.map(([text, address]) => {
+    const link = make("a", text);
+    Object.assign(link, { href: address, target: "_blank", rel: "noopener" });
+    return link;
+  }));
 }
 
 // Real tick boxes, so a traveller can tick things off while packing.

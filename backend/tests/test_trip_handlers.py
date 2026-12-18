@@ -96,7 +96,7 @@ def scoring_event(count, mode="replay"):
     return {
         "trip_id": "t_1", "start_date": "2025-12-30", "days": 1, "avoid_night": False, "mode": mode,
         "route": {"origin_name": "Delhi", "destination_name": "Manali", "distance_km": 200,
-                  "duration_h": 2, "batches": batches},
+                  "duration_h": 2, "batches": batches, "road": [[77.0, 28.0, 0]]},
         "forecasts": [{"keys": [f"k{p['km']}" for p in batch]} for batch in batches],
     }
 
@@ -123,7 +123,7 @@ def test_score_trip_saves_everything_and_returns_only_facts(scoring):
     facts = score_trip.handler(scoring_event(12), None)
     assert facts["best"]["depart"] == "2025-12-30T10:00+05:30"
     assert set(facts) == {"trip", "best", "worst", "checklist"}
-    assert set(scoring) == {"trip", "best", "grid", "strip", "worst", "checklist", "generated_at"}
+    assert set(scoring) == {"trip", "best", "grid", "strip", "worst", "checklist", "generated_at", "road"}
 
 
 def test_names_go_to_the_right_places(scoring):

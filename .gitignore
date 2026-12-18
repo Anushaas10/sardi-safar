@@ -29,3 +29,6 @@ Thumbs.db
 
 # --- Claude Code settings for this laptop ---
 .claude/
+
+# --- Map key, written by scripts/publish_frontend.py ---
+frontend/map-key.js

@@ -57,3 +57,20 @@ def sample_points(line, step_km=STEP_KM):
         end_lon, end_lat = line[-1]
         points.append(make_point(travelled, end_lat, end_lon))
     return points
+
+
+def outline(line, max_points=500):
+    """Make a lighter copy of the road for drawing on the map.
+
+    In: the route as [longitude, latitude] pairs, and how many points to keep.
+    Out: at most that many [longitude, latitude, km from the start] lists,
+         always including both ends.
+    Why: the full road has thousands of points, too many to send to a phone.
+    """
+    distances = [0.0]
+    for (lon1, lat1), (lon2, lat2) in zip(line, line[1:]):
+        distances.append(distances[-1] + haversine_km(lat1, lon1, lat2, lon2))
+    last = len(line) - 1
+    count = min(max_points, len(line))
+    chosen = [round(i * last / (count - 1)) for i in range(count)] if count > 1 else [0]
+    return [[round(line[i][0], 5), round(line[i][1], 5), round(distances[i], 1)] for i in chosen]

@@ -127,6 +127,11 @@ def test_strip_follows_the_best_trip():
     assert [(s["km"], s["eta"], s["level"]) for s in strip] == [(0, "04:00", 0), (20, "05:00", 0), (40, "06:00", 0)]
 
 
+def test_strip_has_what_the_map_needs():
+    first = plan([forecast()] * 3)["strip"][0]
+    assert (first["lat"], first["lon"], first["temp"]) == (28.0, 77.0, 15)
+
+
 def test_worst_stretch_joins_neighbours_and_skips_repeats_on_other_days():
     foggy = {f"2026-12-{d}T{h:02d}:00": {"visibility": 80} for d in (29, 30) for h in range(5, 9)}
     snowy = {"2026-12-29T12:00": {"snowfall": 0.2}}

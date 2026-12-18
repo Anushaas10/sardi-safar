@@ -34,6 +34,7 @@ def test_route_is_cut_into_batches_of_ten(monkeypatch):
     assert (result["origin_name"], result["destination_name"]) == ("Delhi", "Manali")
     assert (result["distance_km"], result["duration_h"]) == (334, 5.5)
     assert [len(batch) for batch in result["batches"]] == [10, 8]
+    assert result["road"][0][:2] == [77.0, 28.0] and result["road"][-1][:2] == [77.0, 31.0]
     km = [point["km"] for batch in result["batches"] for point in batch]
     assert km[0] == 0 and km == sorted(km)  # nothing lost or out of order
 

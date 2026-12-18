@@ -15,6 +15,7 @@ import boto3
 REGION = "ap-south-1"
 APP_NAME = "sardi-safar"
 BRANCH = "main"
+MAP_KEY_NAME = "sardi-safar-map"
 FRONTEND = Path(__file__).resolve().parent.parent / "frontend"
 
 amplify = boto3.client("amplify", region_name=REGION)
@@ -37,6 +38,17 @@ def find_or_create_app():
     return app["appId"], app["defaultDomain"]
 
 
+def save_map_key():
+    """Write the map key to frontend/map-key.js.
+
+    In: nothing. Out: nothing.
+    Why: the key is made by template.yaml. Browsers need it, but it does not
+         belong in Git, so we fetch it fresh each time (the file is ignored by Git).
+    """
+    key = boto3.client("location", region_name=REGION).describe_key(KeyName=MAP_KEY_NAME)["Key"]
+    (FRONTEND / "map-key.js").write_text(f'const MAP_KEY = "{key}";\n', encoding="utf-8")
+
+
 def zip_frontend():
     """Pack the frontend folder into a zip file in memory.
 
@@ -55,6 +67,7 @@ def zip_frontend():
 
 def main():
     """Upload the page, wait until it is live, and print its address."""
+    save_map_key()
     app_id, domain = find_or_create_app()
     upload = amplify.create_deployment(appId=app_id, branchName=BRANCH)
     request = urllib.request.Request(upload["zipUploadUrl"], data=zip_frontend(), method="PUT")

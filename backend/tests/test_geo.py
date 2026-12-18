@@ -2,7 +2,7 @@
 
 import pytest
 
-from core.geo import haversine_km, sample_points
+from core.geo import haversine_km, outline, sample_points
 
 KM_PER_DEGREE = haversine_km(0, 0, 1, 0)  # going straight north
 
@@ -51,3 +51,16 @@ def test_repeated_road_points_do_not_crash():
 def test_empty_route_is_an_error():
     with pytest.raises(ValueError):
         sample_points([])
+
+
+def test_outline_keeps_both_ends_and_the_order():
+    line = road(*range(0, 2001))
+    short = outline(line, max_points=500)
+    assert len(short) == 500
+    assert short[0] == [77.0, 0, 0] and short[-1][2] == pytest.approx(2000, abs=0.1)
+    assert [p[2] for p in short] == sorted(p[2] for p in short)
+
+
+@pytest.mark.parametrize("count", [1, 2, 5])
+def test_outline_of_a_short_road_keeps_every_point(count):
+    assert len(outline(road(*range(count)))) == count

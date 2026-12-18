@@ -149,10 +149,14 @@ def build_strip(option):
 
     In: one scored option.
     Out: one small dictionary per point. "place" is filled in later with AWS.
-    Why: the page draws this as a coloured bar from start to end.
+    Why: the page draws this as a coloured bar, and as tappable dots on the map.
     """
     return [
-        {"km": s["km"], "level": s["level"], "kind": s["kind"], "eta": s["eta"].strftime("%H:%M"), "place": None}
+        {
+            "km": s["km"], "lat": s["lat"], "lon": s["lon"],
+            "level": s["level"], "kind": s["kind"], "temp": round(s["temperature"]),
+            "eta": s["eta"].strftime("%H:%M"), "place": None,
+        }
         for s in option["stops"]
     ]
 

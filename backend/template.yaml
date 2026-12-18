@@ -211,6 +211,23 @@ Resources:
             Path: /trips/{id}
             Method: GET
 
+  # Lets the web page load the background map. Every visitor's browser can see
+  # this key, so it only works for map tiles, and only from our own page.
+  MapKey:
+    Type: AWS::Location::APIKey
+    Properties:
+      KeyName: sardi-safar-map
+      ExpireTime: "2027-03-31T00:00:00Z"
+      ForceDelete: true # lets `sam delete` remove it at once
+      Restrictions:
+        AllowActions:
+          - geo-maps:GetTile
+        AllowResources:
+          - !Sub "arn:${AWS::Partition}:geo-maps:${AWS::Region}::provider/default"
+        AllowReferers:
+          - https://main.d2j6kr5crptzrl.amplifyapp.com/*
+          - http://localhost:5500/*
+
 # Values printed after a deploy.
 Outputs:
   ApiUrl:

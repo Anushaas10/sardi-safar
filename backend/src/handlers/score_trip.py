@@ -64,6 +64,7 @@ def handler(event, context):
         "duration_h": route["duration_h"],
         "mode": event["mode"],
     }
+    result["road"] = route["road"]
     result["generated_at"] = now.isoformat(timespec="minutes")
     save_result(event["trip_id"], result)
 

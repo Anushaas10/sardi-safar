@@ -6,7 +6,7 @@ import boto3
 from botocore.config import Config
 
 from core.cities import find_city
-from core.geo import sample_points
+from core.geo import outline, sample_points
 
 BATCH_SIZE = 10
 
@@ -53,7 +53,8 @@ def handler(event, context):
     """Build the route part of a trip.
 
     In: {"origin": "delhi", "destination": "manali", ...}.
-    Out: city names, distance, duration and the points in batches of 10.
+    Out: city names, distance, duration, the points in batches of 10, and the
+         road line for the map.
     Why: every later step needs to know where the road goes.
     """
     origin, destination = find_city(event["origin"]), find_city(event["destination"])
@@ -70,4 +71,5 @@ def handler(event, context):
         "distance_km": round(distance_km),
         "duration_h": round(duration_h, 1),
         "batches": split_into_batches(points),
+        "road": outline(line),  # only used to draw the map
     }

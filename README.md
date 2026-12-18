@@ -25,6 +25,7 @@ status. Always check official police, NHAI and IMD advisories before you travel.
 - AWS SAM (Serverless Application Model) for infrastructure
 - Python 3.12
 - Weather data: [Open-Meteo](https://open-meteo.com/)
+- Map drawing: [MapLibre GL JS](https://maplibre.org/) (open source)
 
 ## AI tools used
 
@@ -41,3 +42,4 @@ status. Always check official police, NHAI and IMD advisories before you travel.
 - [x] Step 6: Hourly weather with a DynamoDB cache
 - [x] Step 7: Step Functions workflow that plans a full trip
 - [x] Step 8: Web page in English and Hindi, live on AWS Amplify
+- [x] Extra: Route map coloured by risk, and links for travellers

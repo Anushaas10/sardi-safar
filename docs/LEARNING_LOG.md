@@ -334,3 +334,55 @@ My running study notes, one section per step. Read this before the demo and inte
 1. *How does the page know when the plan is ready?*: It asks `GET /trips/{id}` every 2 seconds until the status is DONE or FAILED. It forgives a few bad replies and gives up after 90 seconds.
 2. *Why show words as well as colours?*: Some people cannot tell red from green, and sunlight washes out colours. Every result has a word and a symbol too.
 3. *Why use textContent instead of innerHTML?*: Text from an API could contain code. `textContent` always shows it as plain text, so it can never run.
+
+---
+
+## Extra: Route map and traveller links (Fri 18 Dec 2026)
+
+**What was built**
+- A map of the road, coloured by fog and snow risk. Tapping a dot shows the arrival hour, risk and temperature.
+- Links to Google Maps, hotels, places to visit and WhatsApp, plus emergency numbers.
+- If the map cannot load, it hides and the rest of the page still works.
+
+**New terms**
+- **Map tile:** a small square piece of a map. The browser loads only the squares on screen.
+- **MapLibre:** a free, open-source JavaScript library that draws interactive maps.
+- **API key:** a code that lets a page use a service. Ours is visible to visitors, so it only allows map tiles, only for our page's address.
+- **Referer:** the address of the page a request came from. It can be faked, so it is a limit and not a lock.
+
+**Files touched**
+- `frontend/map.js`: loads and draws the map.
+- `backend/src/core/geo.py`: `outline()` cuts the road to at most 500 points for drawing.
+- `backend/template.yaml`: creates the map key.
+- `scripts/publish_frontend.py`: fetches the key into `frontend/map-key.js`, which Git ignores.
+
+**Commands used**
+- `sam build` and `sam deploy`: update AWS. `python scripts/publish_frontend.py`: update the page.
+
+**Interview questions**
+1. *Is it safe that visitors can see the map key?*: Web map keys are always visible. Ours can only load map tiles, refuses requests from other sites' addresses, and expires on 31 March 2027.
+2. *Why send 500 road points and not all of them?*: The full road has thousands. 500 looks the same on a phone and loads faster.
+3. *What happens if the map service is down?*: The map section hides. The answer does not depend on it.
+
+---
+
+## Day 2 recap (covers Thu 17 and Fri 18 Dec 2026)
+
+**The architecture in 5 lines**
+1. The page on Amplify sends a trip to API Gateway, and `start_trip` starts a Step Functions run.
+2. `get_route` asks Amazon Location for the road and cuts it into 20 km points.
+3. A Map state runs `fetch_forecast` for up to 5 batches at a time, and caches the weather in DynamoDB.
+4. `score_trip` applies the risk rules to every departure time and saves the result. `summarize` adds the English and Hindi text (a fixed template for now).
+5. The page asks `get_trip` every 2 seconds until the status is DONE, then shows the answer and the map.
+
+**What each folder holds**
+- `backend/src/core/`: the rules, mostly plain Python. `backend/src/handlers/`: one file per Lambda function.
+- `backend/statemachine/`: the workflow. `backend/tests/`: 180 tests.
+- `frontend/`: the page. `scripts/`: the publish script. `spikes/`: early checks. `docs/`: these notes.
+
+**Likely questions**
+1. *Why store forecasts in DynamoDB?*: Step Functions passes at most 256 KB between steps, and it also gives us a cache.
+2. *Does AI decide the best time?*: No. Python rules compute every risk. AI will only word the summary.
+3. *Why check the weather at the arrival hour?*: Fog at 6 AM does not matter at a place you reach at noon.
+4. *How do you limit cost and abuse?*: The API is throttled, data expires, and there is a budget alert.
+5. *What is the biggest limit?*: It is an estimate from forecasts, not live road status, and the page says so.
