@@ -32,3 +32,14 @@ A: It still gives a full answer. Python computes every risk, and a pre-written E
 
 **Q: A lookup service returned a confident but wrong place. What did you do?**
 A: AWS matched "Solang Valley" to a road in another town with a 0.97 score. I added a search hint near Manali and a check that the matched name contains the city name.
+
+## The risk rules
+
+**Q: How does the app choose the best departure time?**
+A: It compares departures every 2 hours. For each one it works out when I reach every 20 km point, grades fog and snow at that hour, and adds up the penalties. The lowest score wins; a tie goes to the earliest time.
+
+**Q: Why does high risk cost 10 but medium only 3?**
+A: So a short stretch of dense fog counts more than a longer stretch of moderate fog. One high-risk point costs more than three medium ones.
+
+**Q: Why use a backup fog signal?**
+A: Visibility forecasts can miss fog. If the air is damp (temperature within 1 degree of the dew point), calm (10 km/h or less) and it is between 21:00 and 10:00, I treat fog as at least medium.

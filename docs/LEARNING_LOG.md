@@ -119,3 +119,37 @@ My running study notes, one section per step. Read this before the demo and inte
 1. *Why write spikes before the app?*: They show early what is blocked or wrong. Mine found a blocked Bedrock account and a whole winter of placeholder visibility data.
 2. *How did you know the old visibility data was not real?*: It was 24,140 m for every hour of a month. Real visibility changes from hour to hour.
 3. *What happens if Bedrock stays blocked?*: The app still works. Python computes the risk, and a pre-written English and Hindi template replaces the AI summary.
+
+---
+
+## Step 3: The brain (Fri 18 Dec 2026)
+
+**What was built**
+- Plain Python rules that grade fog and snow, score every departure time and pick the best one.
+- 84 tests that check every rule, including the exact edges (such as 199 m and 200 m visibility).
+- Tried on real data: for a Delhi to Manali trip on 30 Dec 2025, it says avoid 6 and 8 AM (dense fog) and leave at 10 AM.
+
+**New terms**
+- **Pure function:** its answer depends only on its inputs, so it is easy to test.
+- **Unit test:** a small piece of code that checks one rule gives the right answer.
+- **pytest:** the tool that finds and runs all the tests.
+- **Haversine:** the formula for distance between two points on a round Earth.
+- **Dew point:** the temperature at which air becomes full of water. Close to the air temperature means damp air and likely fog.
+- **ETA:** estimated time of arrival.
+- **Edge case:** an unusual or borderline input where bugs often hide.
+
+**Files touched**
+- `backend/src/core/geo.py`: measures distance and keeps one road point every 20 km.
+- `backend/src/core/risk.py`: grades fog and snow from 0 to 3.
+- `backend/src/core/checklist.py`: chooses packing and safety advice.
+- `backend/src/core/planner.py`: scores every departure and builds the result.
+- `backend/tests/test_*.py`: tests for each of those files.
+- `backend/pytest.ini`: tells pytest where the code and tests are.
+
+**Commands used**
+- `cd backend` then `..\.venv\Scripts\python.exe -m pytest -q`: run every test.
+
+**Interview questions**
+1. *How is a departure time scored?*: Each road point gets a risk level at the hour I would reach it. Levels 0 to 3 cost 0, 1, 3 and 10, times 20 km. The lowest total wins, and a tie goes to the earliest departure.
+2. *Why keep this code free of AWS?*: It can be tested in under a second on a laptop, and the same code runs in Lambda, replay mode and the backtest.
+3. *What happens if the forecast is missing for part of the drive?*: That departure is dropped. Calling it "Safe" without data would be dangerous.

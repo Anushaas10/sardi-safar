@@ -33,3 +33,4 @@ status. Always check official police, NHAI and IMD advisories before you travel.
 - [x] Step 0: Setup
 - [x] Step 1: Project skeleton
 - [x] Step 2: Checks on outside services
+- [x] Step 3: Risk rules and trip planner, with tests
