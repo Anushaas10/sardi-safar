@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sardi Safar: winter road-trip planner</title>
+  <meta name="description" content="Find the departure time with the least fog and snow risk for a winter road trip in north India.">
+  <meta name="theme-color" content="#00523b">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2300523b'/><path d='M13 27 15 5h2l2 22z' fill='%23ffc629'/></svg>">
+  <!-- Mukta draws English and Hindi in one matching style. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Sardi Safar <span lang="hi">सर्दी सफ़र</span></h1>
+      <p data-text="tagline"></p>
+    </div>
+    <div class="languages" role="group" aria-label="Language / भाषा">
+      <button type="button" data-lang="en" lang="en">English</button>
+      <button type="button" data-lang="hi" lang="hi">हिंदी</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. The trip form -->
+    <form id="trip-form" class="panel">
+      <div class="pair">
+        <label><span data-text="from"></span><select id="origin" required></select></label>
+        <label><span data-text="to"></span><select id="destination" required></select></label>
+      </div>
+      <div class="pair">
+        <label><span data-text="startDate"></span><input id="start-date" type="date" required></label>
+        <label><span data-text="days"></span>
+          <select id="days"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+        </label>
+      </div>
+      <label class="check"><input id="avoid-night" type="checkbox" checked><span data-text="avoidNight"></span></label>
+      <button id="submit" class="go" type="submit" data-text="submit"></button>
+    </form>
+
+    <!-- 2. Messages while waiting, or when something goes wrong.
+         role="status" and role="alert" make screen readers speak them. -->
+    <div id="waiting" class="waiting" role="status" hidden><div class="road"></div><p id="waiting-text"></p></div>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <!-- 3. The result. The answer always comes first. -->
+    <div id="result" hidden>
+      <section id="answer" class="sign" tabindex="-1" aria-labelledby="answer-title">
+        <h2 id="answer-title"></h2>
+        <p id="answer-time" class="sign-time"></p>
+        <p id="answer-day" class="sign-day"></p>
+        <p id="answer-label"></p>
+        <p id="answer-trip" class="sign-trip"></p>
+      </section>
+
+      <section class="summary">
+        <p id="summary"></p>
+        <p id="summary-source" class="help"></p>
+      </section>
+
+      <div id="details">
+        <section>
+          <h2 data-text="grid"></h2>
+          <div id="grid"></div>
+          <p class="help" data-text="gridHelp"></p>
+        </section>
+
+        <section>
+          <h2 data-text="strip"></h2>
+          <div id="strip" class="strip" role="img"></div>
+          <div id="strip-places" class="strip-places"></div>
+          <ul id="legend" class="legend"></ul>
+          <p class="help" data-text="stripHelp"></p>
+        </section>
+
+        <section id="worst-section">
+          <h2 data-text="worst"></h2>
+          <ul id="worst" class="worst"></ul>
+          <p class="help" data-text="worstHelp"></p>
+        </section>
+
+        <section>
+          <h2 data-text="checklist"></h2>
+          <ul id="checklist" class="checklist"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong data-text="disclaimer"></strong></p>
+    <p>
+      <span data-text="official"></span>
+      <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener" data-text="imd"></a>
+      <a href="https://nhai.gov.in/" target="_blank" rel="noopener" data-text="nhai"></a>
+    </p>
+    <p><span data-text="weatherBy"></span> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="strings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

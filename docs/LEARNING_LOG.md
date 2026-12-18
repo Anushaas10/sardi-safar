@@ -299,3 +299,37 @@ My running study notes, one section per step. Read this before the demo and inte
 1. *Why reply before the trip is ready?*: Planning takes a few seconds and depends on other services. Replying at once keeps the page responsive, and the workflow can retry in the background.
 2. *Why Step Functions instead of one big Lambda?*: Each step is small, has its own permissions and retries, batches run at the same time, and I can see exactly where a run failed.
 3. *What happens if Open-Meteo is down?*: The step is retried up to 3 times. If it still fails, the trip is marked FAILED and the page shows a friendly message.
+
+---
+
+## Step 8: Web page v1 (Fri 18 Dec 2026)
+
+**What was built**
+- A phone-first page in English and Hindi: trip form, answer card, departure times, road strip, riskiest stretches, checklist and disclaimer.
+- It calls the live API, asks every 2 seconds until the plan is ready, and shows clear messages when something fails.
+- `amplify.yml`, so AWS Amplify can publish the `frontend/` folder.
+
+**New terms**
+- **HTML / CSS / JavaScript:** what is on the page / how it looks / what it does.
+- **`fetch`:** how JavaScript calls an API from the browser.
+- **`async` / `await`:** wait for a slow job without freezing the page.
+- **DOM:** the browser's live version of the page, which JavaScript can change.
+- **Phone-first (responsive):** designed for a small screen, then stretched for bigger ones.
+- **Accessibility:** making the page work for everyone, including people who use a keyboard or a screen reader.
+- **Amplify Hosting:** AWS's service that publishes a website from GitHub on every push.
+
+**Files touched**
+- `frontend/index.html`: the parts of the page.
+- `frontend/styles.css`: colours, sizes and layout.
+- `frontend/strings.js`: every word in English and Hindi.
+- `frontend/app.js`: sends the trip, waits, and shows the result.
+- `frontend/config.js`: the address of the API.
+- `amplify.yml`: tells Amplify which folder to publish.
+
+**Commands used**
+- `python -m http.server 5500 --directory frontend`: open the page on my laptop at http://localhost:5500.
+
+**Interview questions**
+1. *How does the page know when the plan is ready?*: It asks `GET /trips/{id}` every 2 seconds until the status is DONE or FAILED. It forgives a few bad replies and gives up after 90 seconds.
+2. *Why show words as well as colours?*: Some people cannot tell red from green, and sunlight washes out colours. Every result has a word and a symbol too.
+3. *Why use textContent instead of innerHTML?*: Text from an API could contain code. `textContent` always shows it as plain text, so it can never run.

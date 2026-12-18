@@ -85,3 +85,14 @@ A: A network problem may fix itself, so it is worth retrying. Wrong input will n
 
 **Q: Tell me about a bug you found.**
 A: A result said "dense fog, 12 AM to 11 PM". The code had joined a morning and a night spell into one range. I changed it to report a single spell and added a test.
+
+## The web page
+
+**Q: Why plain HTML, CSS and JavaScript instead of React?**
+A: The page has one form and one result. Plain files need no build step, load fast, and I can explain every line.
+
+**Q: How does the page get the result?**
+A: It sends the trip, gets an id back, then asks every 2 seconds until the status is DONE. A few failed replies are forgiven, because phone connections drop.
+
+**Q: How did you make the page accessible?**
+A: Large text, strong contrast, keyboard focus outlines, screen-reader messages, and a word and symbol next to every colour. It also works fully in Hindi.

@@ -1,0 +1,148 @@
+/* Colours are named once here and reused everywhere. */
+:root {
+  --sign: #00523b;        /* Indian highway signboard green */
+  --ink: #12211c;
+  --soft-ink: #46564f;
+  --fog: #e9eff1;         /* page background */
+  --paper: #ffffff;
+  --line: #b9c6c8;
+  --yellow: #ffc629;      /* road-sign yellow, for the main button */
+  --safe: #d3efdd;      --safe-ink: #0a5127;
+  --careful: #ffe7a3;   --careful-ink: #553d00;
+  --avoid: #ffd3cd;     --avoid-ink: #861407;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--fog);
+  color: var(--ink);
+  font: 400 1.125rem/1.5 Mukta, "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
+}
+
+/* A clear outline for people who use the keyboard. */
+:focus-visible { outline: 3px solid #0b62d6; outline-offset: 2px; }
+#answer:focus { outline: none; }
+
+/* --- Top of the page --- */
+.top {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.top > div:first-child { flex: 1 1 16rem; }
+h1 { margin: 0; font-size: 2rem; font-weight: 800; line-height: 1.15; color: var(--sign); }
+h1 span { font-weight: 600; font-size: 1.35rem; white-space: nowrap; }
+.top p { margin: .25rem 0 0; color: var(--soft-ink); }
+
+.languages { display: flex; border: 2px solid var(--sign); border-radius: .5rem; overflow: hidden; }
+.languages button {
+  min-height: 2.75rem; padding: 0 1rem; border: 0; background: var(--paper);
+  color: var(--sign); font: inherit; font-weight: 600; cursor: pointer;
+}
+.languages button[aria-pressed="true"] { background: var(--sign); color: #fff; }
+
+main { max-width: 46rem; margin: 0 auto; padding: 1rem; }
+
+/* --- Form --- */
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; align-items: end; }
+label > span { display: block; font-weight: 600; line-height: 1.3; margin-bottom: .25rem; }
+select, input[type="date"] {
+  width: 100%; min-height: 3rem; padding: 0 .6rem; font: inherit; color: inherit;
+  background: #fff; border: 2px solid #6d7f7a; border-radius: .5rem;
+}
+.check { display: flex; gap: .75rem; align-items: center; min-height: 2.75rem; cursor: pointer; }
+.check span { margin: 0; font-weight: 400; }
+.check input { width: 1.5rem; height: 1.5rem; flex: none; accent-color: var(--sign); }
+.go {
+  width: 100%; min-height: 3.5rem; margin-top: .75rem; border: 0; border-radius: .5rem;
+  background: var(--yellow); color: #1d1600; font: inherit; font-weight: 800; font-size: 1.25rem; cursor: pointer;
+}
+.go:hover { background: #ffb800; }
+.go:disabled { background: #d9dfdd; color: #5b6663; cursor: wait; }
+
+/* --- Waiting and errors --- */
+.waiting { text-align: center; padding: 1.5rem 0; font-weight: 600; }
+.road {
+  height: 2.25rem; border-radius: .35rem; background-color: #2d3735;
+  background-image: linear-gradient(90deg, #fff 60%, transparent 60%);
+  background-size: 3.5rem 4px; background-position: 0 center; background-repeat: repeat-x;
+  animation: drive .7s linear infinite;
+}
+@keyframes drive { to { background-position: -3.5rem center; } }
+@media (prefers-reduced-motion: reduce) { .road { animation: none; } }
+.error { background: var(--avoid); color: var(--avoid-ink); border-radius: .5rem; padding: .85rem 1rem; font-weight: 600; }
+
+/* --- The answer: a highway signboard --- */
+.sign {
+  margin-top: 1.25rem; padding: 1.25rem; text-align: center; color: #fff; background: var(--sign);
+  border-radius: 1rem; box-shadow: inset 0 0 0 5px var(--sign), inset 0 0 0 8px #fff;
+}
+.sign h2 { margin: .25rem 0 0; font-size: 1.25rem; font-weight: 600; }
+.sign p { margin: 0; }
+.sign-time { font-size: clamp(3.25rem, 17vw, 5.25rem); font-weight: 800; line-height: 1.1; }
+.sign-day { font-size: 1.5rem; font-weight: 600; margin-bottom: .6rem !important; }
+.sign-trip { margin-top: .75rem !important; }
+
+/* Safe / Careful / Avoid always show a word and a symbol, never colour alone. */
+.tag { display: inline-block; padding: .1rem .8rem; border-radius: 2rem; font-weight: 800; }
+.tag::before { margin-right: .35em; }
+.Safe { background: var(--safe); color: var(--safe-ink); }
+.Careful { background: var(--careful); color: var(--careful-ink); }
+.Avoid { background: var(--avoid); color: var(--avoid-ink); }
+.Safe .word::before, .tag.Safe::before { content: "✓ "; }
+.Careful .word::before, .tag.Careful::before { content: "! "; }
+.Avoid .word::before, .tag.Avoid::before { content: "✕ "; }
+
+.summary { font-size: 1.2rem; }
+.summary p { margin: 1rem 0 0; }
+.help { color: var(--soft-ink); font-size: 1rem; margin: .5rem 0 0; }
+.summary .help { margin-top: .35rem; }
+
+section h2 { font-size: 1.4rem; font-weight: 800; line-height: 1.25; margin: 2rem 0 .75rem; }
+.sign h2 { margin-top: .25rem; }
+
+/* --- Best-day grid --- */
+.day { margin-bottom: 1rem; }
+.day h3 { margin: 0 0 .35rem; font-size: 1.1rem; font-weight: 600; }
+.slots { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; grid-template-columns: repeat(auto-fill, minmax(4.4rem, 1fr)); }
+.slots li { border-radius: .5rem; padding: .4rem .3rem; text-align: center; line-height: 1.25; }
+.slots b { display: block; font-size: 1.15rem; }
+.slots .best { box-shadow: 0 0 0 3px var(--fog), 0 0 0 6px var(--sign); }
+.slots .best em { display: block; font-style: normal; font-weight: 800; font-size: .95rem; }
+
+/* --- Route strip: taller bar = more risk --- */
+.strip { display: flex; align-items: flex-end; gap: 1px; height: 4.5rem; border-bottom: 4px solid #2d3735; }
+.strip i { flex: 1; border-radius: 2px 2px 0 0; }
+.level-0 { height: 18%; background: #83ad9b; }
+.level-1 { height: 42%; background: #b5a83a; }
+.level-2 { height: 70%; background: #e58a00; }
+.level-3 { height: 100%; background: #c22a17; }
+.strip-places { position: relative; height: 5.4rem; margin-top: .35rem; font-size: .95rem; line-height: 1.2; }
+.strip-places span { position: absolute; width: 30%; text-align: center; transform: translateX(-50%); overflow-wrap: anywhere; }
+/* Every second name sits lower, so neighbours never overlap. */
+.strip-places span:nth-child(even):not(:last-child) { top: 2.7rem; }
+.strip-places span:first-child { text-align: left; transform: none; }
+.strip-places span:last-child { text-align: right; transform: translateX(-100%); }
+.strip-places small { display: block; font-size: .9rem; color: var(--soft-ink); }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: 0; }
+.legend i { display: inline-block; width: 1rem; height: 1rem; border-radius: 2px; margin-right: .4rem; vertical-align: -2px; }
+
+/* --- Lists --- */
+.worst, .checklist { margin: 0; padding: 0; list-style: none; }
+.worst li { padding: .65rem 0; border-top: 1px solid var(--line); }
+.worst b { display: block; }
+
+footer { max-width: 46rem; margin: 1.5rem auto 0; padding: 1rem 1rem 2.5rem; border-top: 1px solid var(--line); }
+footer p { margin: 0 0 .5rem; }
+footer a { display: inline-block; padding: .35rem 0; margin-right: 1rem; color: #0b4fae; }
+
+@media (max-width: 26rem) { .pair { gap: .75rem; } }
