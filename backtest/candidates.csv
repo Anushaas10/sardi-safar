@@ -1,50 +1,50 @@
-date,hour,place,lat,lon,type,observed,source_url,is_control,checked_by_me
-2026-01-14,8,Amritsar,31.6334,74.87502,fog,visibility 0 m,https://internal.imd.gov.in/press_release/20260114_pr_4650.pdf,no,
-2026-01-14,8,Ambala,30.36422,76.80819,fog,visibility 0 m,https://internal.imd.gov.in/press_release/20260114_pr_4650.pdf,no,
-2026-01-14,8,Chandigarh,30.70354,76.78966,fog,visibility 60 m,https://internal.imd.gov.in/press_release/20260114_pr_4650.pdf,no,
-2026-01-14,8,Jammu,32.70267,74.87843,fog,visibility 50 m,https://internal.imd.gov.in/press_release/20260114_pr_4650.pdf,no,
-2026-01-14,8,Haridwar,29.9222,78.1231,fog,visibility 20 m,https://internal.imd.gov.in/press_release/20260114_pr_4650.pdf,no,
-2026-01-15,8,Amritsar,31.6334,74.87502,fog,visibility 0 m,https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf,no,
-2026-01-15,8,Ambala,30.36422,76.80819,fog,visibility 50 m,https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf,no,
-2026-01-15,8,Chandigarh,30.70354,76.78966,fog,visibility 100 m,https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf,no,
-2026-01-15,8,Jammu,32.70267,74.87843,fog,visibility 50 m,https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf,no,
-2026-01-15,8,Haridwar,29.9222,78.1231,fog,visibility 30 m,https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf,no,
-2026-01-15,8,Delhi,28.63412,77.21688,fog,visibility 50 m (Palam airport),https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf,no,
-2026-01-16,8,Amritsar,31.6334,74.87502,fog,visibility 0 m,https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf,no,
-2026-01-16,8,Ambala,30.36422,76.80819,fog,visibility 0 m,https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf,no,
-2026-01-16,8,Ludhiana,30.90724,75.84915,fog,visibility 20 m,https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf,no,
-2026-01-16,8,Chandigarh,30.70354,76.78966,fog,visibility 80 m,https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf,no,
-2026-01-16,8,Haridwar,29.9222,78.1231,fog,visibility 20 m,https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf,no,
-2026-01-16,8,Lucknow,26.85471,80.92135,fog,visibility 150 m,https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf,no,
-2026-01-28,8,Agra,27.19223,78.00005,fog,visibility 0 m (Air Force station),https://internal.imd.gov.in/press_release/20260128_pr_4690.pdf,no,
-2026-01-28,8,Chandigarh,30.70354,76.78966,fog,visibility 40 m,https://internal.imd.gov.in/press_release/20260128_pr_4690.pdf,no,
-2026-01-28,8,Ludhiana,30.90724,75.84915,fog,visibility 190 m,https://internal.imd.gov.in/press_release/20260128_pr_4690.pdf,no,
-2026-01-30,8,Agra,27.19223,78.00005,fog,visibility 0 m (Air Force station),https://internal.imd.gov.in/press_release/20260130_pr_4695.pdf,no,
-2026-01-30,8,Ambala,30.36422,76.80819,fog,visibility 150 m,https://internal.imd.gov.in/press_release/20260130_pr_4695.pdf,no,
-2026-02-01,8,Amritsar,31.6334,74.87502,fog,visibility 0 m,https://internal.imd.gov.in/press_release/20260201_pr_4702.pdf,no,
-2026-02-01,8,Ambala,30.36422,76.80819,fog,visibility 20 m,https://internal.imd.gov.in/press_release/20260201_pr_4702.pdf,no,
-2026-02-01,8,Lucknow,26.85471,80.92135,fog,visibility 100 m (airport),https://internal.imd.gov.in/press_release/20260201_pr_4702.pdf,no,
-2026-12-04,8,Amritsar,31.6334,74.87502,fog,visibility 0 m,https://internal.imd.gov.in/press_release/20261204_pr_5549.pdf,no,
-2026-12-04,8,Ambala,30.36422,76.80819,fog,visibility 0 m,https://internal.imd.gov.in/press_release/20261204_pr_5549.pdf,no,
-2025-12-15,,Delhi,28.63412,77.21688,fog,very dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,
-2025-12-19,,Delhi,28.63412,77.21688,fog,very dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,
-2025-12-18,,Delhi,28.63412,77.21688,fog,dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,
-2025-12-22,,Delhi,28.63412,77.21688,fog,dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,
-2025-12-23,,Delhi,28.63412,77.21688,fog,dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,
-2025-12-24,,Delhi,28.63412,77.21688,fog,dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,
-2025-12-29,,Delhi,28.63412,77.21688,fog,dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,
-2025-12-30,,Delhi,28.63412,77.21688,fog,dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,
-2025-12-31,,Delhi,28.63412,77.21688,fog,dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,
-2026-02-02,,Delhi,28.63412,77.21688,fog,dense fog reported,https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf,no,
-2026-02-03,,Delhi,28.63412,77.21688,fog,dense fog reported,https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf,no,
-2026-01-23,,Kufri,31.09927,77.26386,snow,around 60 cm of snow,https://himachalscape.com/2026/01/23/intense-snowfall-leaves-two-third-himachal-on-standstill-normal-life-thrown-out-of-gear/,no,
-2026-01-23,,Shimla,31.10321,77.15844,snow,around 9 to 12 inches of snow,https://himachalscape.com/2026/01/23/intense-snowfall-leaves-two-third-himachal-on-standstill-normal-life-thrown-out-of-gear/,no,
-2025-12-05,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,yes,
-2025-12-10,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,yes,
-2025-12-20,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,yes,
-2025-12-25,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,yes,
-2026-02-05,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf,yes,
-2026-02-10,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf,yes,
-2026-02-15,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf,yes,
-2026-02-20,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf,yes,
-2026-02-25,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf,yes,
+date,hour,place,lat,lon,type,observed,source_url,is_control,checked_by
+2026-01-14,8,Amritsar,31.6334,74.87502,fog,visibility 0 m,https://internal.imd.gov.in/press_release/20260114_pr_4650.pdf,no,Claude Code
+2026-01-14,8,Ambala,30.36422,76.80819,fog,visibility 0 m,https://internal.imd.gov.in/press_release/20260114_pr_4650.pdf,no,Claude Code
+2026-01-14,8,Chandigarh,30.70354,76.78966,fog,visibility 60 m,https://internal.imd.gov.in/press_release/20260114_pr_4650.pdf,no,Claude Code
+2026-01-14,8,Jammu,32.70267,74.87843,fog,visibility 50 m,https://internal.imd.gov.in/press_release/20260114_pr_4650.pdf,no,Claude Code
+2026-01-14,8,Haridwar,29.9222,78.1231,fog,visibility 20 m,https://internal.imd.gov.in/press_release/20260114_pr_4650.pdf,no,Claude Code
+2026-01-15,8,Amritsar,31.6334,74.87502,fog,visibility 0 m,https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf,no,Claude Code
+2026-01-15,8,Ambala,30.36422,76.80819,fog,visibility 50 m,https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf,no,Claude Code
+2026-01-15,8,Chandigarh,30.70354,76.78966,fog,visibility 100 m,https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf,no,Claude Code
+2026-01-15,8,Jammu,32.70267,74.87843,fog,visibility 50 m,https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf,no,Claude Code
+2026-01-15,8,Haridwar,29.9222,78.1231,fog,visibility 30 m,https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf,no,Claude Code
+2026-01-15,8,Delhi,28.63412,77.21688,fog,visibility 50 m (Palam airport),https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf,no,Claude Code
+2026-01-16,8,Amritsar,31.6334,74.87502,fog,visibility 0 m,https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf,no,Claude Code
+2026-01-16,8,Ambala,30.36422,76.80819,fog,visibility 0 m,https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf,no,Claude Code
+2026-01-16,8,Ludhiana,30.90724,75.84915,fog,visibility 20 m,https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf,no,Claude Code
+2026-01-16,8,Chandigarh,30.70354,76.78966,fog,visibility 80 m,https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf,no,Claude Code
+2026-01-16,8,Haridwar,29.9222,78.1231,fog,visibility 20 m,https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf,no,Claude Code
+2026-01-16,8,Lucknow,26.85471,80.92135,fog,visibility 150 m,https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf,no,Claude Code
+2026-01-28,8,Agra,27.19223,78.00005,fog,visibility 0 m (Air Force station),https://internal.imd.gov.in/press_release/20260128_pr_4690.pdf,no,Claude Code
+2026-01-28,8,Chandigarh,30.70354,76.78966,fog,visibility 40 m,https://internal.imd.gov.in/press_release/20260128_pr_4690.pdf,no,Claude Code
+2026-01-28,8,Ludhiana,30.90724,75.84915,fog,visibility 190 m,https://internal.imd.gov.in/press_release/20260128_pr_4690.pdf,no,Claude Code
+2026-01-30,8,Agra,27.19223,78.00005,fog,visibility 0 m (Air Force station),https://internal.imd.gov.in/press_release/20260130_pr_4695.pdf,no,Claude Code
+2026-01-30,8,Ambala,30.36422,76.80819,fog,visibility 150 m,https://internal.imd.gov.in/press_release/20260130_pr_4695.pdf,no,Claude Code
+2026-02-01,8,Amritsar,31.6334,74.87502,fog,visibility 0 m,https://internal.imd.gov.in/press_release/20260201_pr_4702.pdf,no,Claude Code
+2026-02-01,8,Ambala,30.36422,76.80819,fog,visibility 20 m,https://internal.imd.gov.in/press_release/20260201_pr_4702.pdf,no,Claude Code
+2026-02-01,8,Lucknow,26.85471,80.92135,fog,visibility 100 m (airport),https://internal.imd.gov.in/press_release/20260201_pr_4702.pdf,no,Claude Code
+2026-12-04,8,Amritsar,31.6334,74.87502,fog,visibility 0 m,https://internal.imd.gov.in/press_release/20261204_pr_5549.pdf,no,Claude Code
+2026-12-04,8,Ambala,30.36422,76.80819,fog,visibility 0 m,https://internal.imd.gov.in/press_release/20261204_pr_5549.pdf,no,Claude Code
+2025-12-15,,Delhi,28.63412,77.21688,fog,very dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,Claude Code
+2025-12-19,,Delhi,28.63412,77.21688,fog,very dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,Claude Code
+2025-12-18,,Delhi,28.63412,77.21688,fog,dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,Claude Code
+2025-12-22,,Delhi,28.63412,77.21688,fog,dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,Claude Code
+2025-12-23,,Delhi,28.63412,77.21688,fog,dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,Claude Code
+2025-12-24,,Delhi,28.63412,77.21688,fog,dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,Claude Code
+2025-12-29,,Delhi,28.63412,77.21688,fog,dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,Claude Code
+2025-12-30,,Delhi,28.63412,77.21688,fog,dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,Claude Code
+2025-12-31,,Delhi,28.63412,77.21688,fog,dense fog recorded,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,no,Claude Code
+2026-02-02,,Delhi,28.63412,77.21688,fog,dense fog reported,https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf,no,Claude Code
+2026-02-03,,Delhi,28.63412,77.21688,fog,dense fog reported,https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf,no,Claude Code
+2026-01-23,,Kufri,31.09927,77.26386,snow,around 60 cm of snow,https://himachalscape.com/2026/01/23/intense-snowfall-leaves-two-third-himachal-on-standstill-normal-life-thrown-out-of-gear/,no,Claude Code
+2026-01-23,,Shimla,31.10321,77.15844,snow,around 9 to 12 inches of snow,https://himachalscape.com/2026/01/23/intense-snowfall-leaves-two-third-himachal-on-standstill-normal-life-thrown-out-of-gear/,no,Claude Code
+2025-12-05,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,yes,Claude Code
+2025-12-10,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,yes,Claude Code
+2025-12-20,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,yes,Claude Code
+2025-12-25,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf,yes,Claude Code
+2026-02-05,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf,yes,Claude Code
+2026-02-10,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf,yes,Claude Code
+2026-02-15,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf,yes,Claude Code
+2026-02-20,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf,yes,Claude Code
+2026-02-25,,Delhi,28.63412,77.21688,fog,not in the month's list of dense fog days,https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf,yes,Claude Code

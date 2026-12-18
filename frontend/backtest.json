@@ -1,1 +1,451 @@
-{"events": 0, "clear_days": 0, "rows": []}
+{
+ "events": 40,
+ "events_high": 23,
+ "events_warned": 38,
+ "clear_days": 9,
+ "clear_high": 1,
+ "clear_warned": 2,
+ "rows": [
+  {
+   "date": "2026-01-14",
+   "place": "Amritsar",
+   "type": "fog",
+   "observed": "visibility 0 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260114_pr_4650.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-01-14",
+   "place": "Ambala",
+   "type": "fog",
+   "observed": "visibility 0 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260114_pr_4650.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-01-14",
+   "place": "Chandigarh",
+   "type": "fog",
+   "observed": "visibility 60 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260114_pr_4650.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-01-14",
+   "place": "Jammu",
+   "type": "fog",
+   "observed": "visibility 50 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260114_pr_4650.pdf",
+   "is_control": false,
+   "level": 2
+  },
+  {
+   "date": "2026-01-14",
+   "place": "Haridwar",
+   "type": "fog",
+   "observed": "visibility 20 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260114_pr_4650.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-01-15",
+   "place": "Amritsar",
+   "type": "fog",
+   "observed": "visibility 0 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-01-15",
+   "place": "Ambala",
+   "type": "fog",
+   "observed": "visibility 50 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-01-15",
+   "place": "Chandigarh",
+   "type": "fog",
+   "observed": "visibility 100 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-01-15",
+   "place": "Jammu",
+   "type": "fog",
+   "observed": "visibility 50 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf",
+   "is_control": false,
+   "level": 2
+  },
+  {
+   "date": "2026-01-15",
+   "place": "Haridwar",
+   "type": "fog",
+   "observed": "visibility 30 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf",
+   "is_control": false,
+   "level": 2
+  },
+  {
+   "date": "2026-01-15",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "visibility 50 m (Palam airport)",
+   "source_url": "https://internal.imd.gov.in/press_release/20260115_pr_4652.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-01-16",
+   "place": "Amritsar",
+   "type": "fog",
+   "observed": "visibility 0 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-01-16",
+   "place": "Ambala",
+   "type": "fog",
+   "observed": "visibility 0 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf",
+   "is_control": false,
+   "level": 2
+  },
+  {
+   "date": "2026-01-16",
+   "place": "Ludhiana",
+   "type": "fog",
+   "observed": "visibility 20 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-01-16",
+   "place": "Chandigarh",
+   "type": "fog",
+   "observed": "visibility 80 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-01-16",
+   "place": "Haridwar",
+   "type": "fog",
+   "observed": "visibility 20 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf",
+   "is_control": false,
+   "level": 2
+  },
+  {
+   "date": "2026-01-16",
+   "place": "Lucknow",
+   "type": "fog",
+   "observed": "visibility 150 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260116_pr_4656.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-01-28",
+   "place": "Agra",
+   "type": "fog",
+   "observed": "visibility 0 m (Air Force station)",
+   "source_url": "https://internal.imd.gov.in/press_release/20260128_pr_4690.pdf",
+   "is_control": false,
+   "level": 2
+  },
+  {
+   "date": "2026-01-28",
+   "place": "Chandigarh",
+   "type": "fog",
+   "observed": "visibility 40 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260128_pr_4690.pdf",
+   "is_control": false,
+   "level": 2
+  },
+  {
+   "date": "2026-01-28",
+   "place": "Ludhiana",
+   "type": "fog",
+   "observed": "visibility 190 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260128_pr_4690.pdf",
+   "is_control": false,
+   "level": 2
+  },
+  {
+   "date": "2026-01-30",
+   "place": "Agra",
+   "type": "fog",
+   "observed": "visibility 0 m (Air Force station)",
+   "source_url": "https://internal.imd.gov.in/press_release/20260130_pr_4695.pdf",
+   "is_control": false,
+   "level": 2
+  },
+  {
+   "date": "2026-01-30",
+   "place": "Ambala",
+   "type": "fog",
+   "observed": "visibility 150 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260130_pr_4695.pdf",
+   "is_control": false,
+   "level": 2
+  },
+  {
+   "date": "2026-02-01",
+   "place": "Amritsar",
+   "type": "fog",
+   "observed": "visibility 0 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260201_pr_4702.pdf",
+   "is_control": false,
+   "level": 2
+  },
+  {
+   "date": "2026-02-01",
+   "place": "Ambala",
+   "type": "fog",
+   "observed": "visibility 20 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20260201_pr_4702.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-02-01",
+   "place": "Lucknow",
+   "type": "fog",
+   "observed": "visibility 100 m (airport)",
+   "source_url": "https://internal.imd.gov.in/press_release/20260201_pr_4702.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-12-04",
+   "place": "Amritsar",
+   "type": "fog",
+   "observed": "visibility 0 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20261204_pr_5549.pdf",
+   "is_control": false,
+   "level": 2
+  },
+  {
+   "date": "2026-12-04",
+   "place": "Ambala",
+   "type": "fog",
+   "observed": "visibility 0 m",
+   "source_url": "https://internal.imd.gov.in/press_release/20261204_pr_5549.pdf",
+   "is_control": false,
+   "level": 0
+  },
+  {
+   "date": "2025-12-15",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "very dense fog recorded",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf",
+   "is_control": false,
+   "level": 2
+  },
+  {
+   "date": "2025-12-19",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "very dense fog recorded",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf",
+   "is_control": false,
+   "level": 2
+  },
+  {
+   "date": "2025-12-18",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "dense fog recorded",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf",
+   "is_control": false,
+   "level": 2
+  },
+  {
+   "date": "2025-12-22",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "dense fog recorded",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2025-12-23",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "dense fog recorded",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2025-12-24",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "dense fog recorded",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf",
+   "is_control": false,
+   "level": 0
+  },
+  {
+   "date": "2025-12-29",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "dense fog recorded",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2025-12-30",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "dense fog recorded",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2025-12-31",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "dense fog recorded",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-02-02",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "dense fog reported",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-02-03",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "dense fog reported",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-01-23",
+   "place": "Kufri",
+   "type": "snow",
+   "observed": "around 60 cm of snow",
+   "source_url": "https://himachalscape.com/2026/01/23/intense-snowfall-leaves-two-third-himachal-on-standstill-normal-life-thrown-out-of-gear/",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2026-01-23",
+   "place": "Shimla",
+   "type": "snow",
+   "observed": "around 9 to 12 inches of snow",
+   "source_url": "https://himachalscape.com/2026/01/23/intense-snowfall-leaves-two-third-himachal-on-standstill-normal-life-thrown-out-of-gear/",
+   "is_control": false,
+   "level": 3
+  },
+  {
+   "date": "2025-12-05",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "not in the month's list of dense fog days",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf",
+   "is_control": true,
+   "level": 0
+  },
+  {
+   "date": "2025-12-10",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "not in the month's list of dense fog days",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf",
+   "is_control": true,
+   "level": 0
+  },
+  {
+   "date": "2025-12-20",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "not in the month's list of dense fog days",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf",
+   "is_control": true,
+   "level": 3
+  },
+  {
+   "date": "2025-12-25",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "not in the month's list of dense fog days",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf",
+   "is_control": true,
+   "level": 0
+  },
+  {
+   "date": "2026-02-05",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "not in the month's list of dense fog days",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf",
+   "is_control": true,
+   "level": 0
+  },
+  {
+   "date": "2026-02-10",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "not in the month's list of dense fog days",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf",
+   "is_control": true,
+   "level": 0
+  },
+  {
+   "date": "2026-02-15",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "not in the month's list of dense fog days",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf",
+   "is_control": true,
+   "level": 0
+  },
+  {
+   "date": "2026-02-20",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "not in the month's list of dense fog days",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf",
+   "is_control": true,
+   "level": 2
+  },
+  {
+   "date": "2026-02-25",
+   "place": "Delhi",
+   "type": "fog",
+   "observed": "not in the month's list of dense fog days",
+   "source_url": "https://mausam.imd.gov.in/newdelhi/archive/2026-03-03/press_release_en.pdf",
+   "is_control": true,
+   "level": 0
+  }
+ ]
+}

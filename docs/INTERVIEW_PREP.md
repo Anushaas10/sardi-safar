@@ -107,3 +107,6 @@ A: Web map keys always are. Mine only loads map tiles, checks the page's address
 
 **Q: How do you know the app works?**
 A: I compare its rules with real IMD fog reports and news reports of snow. I chose the days and the scoring before seeing any result, and I show false alarms next to the hits.
+
+**Q: What did the backtest show?**
+A: On 40 reports of dense fog or heavy snow, the rules gave a warning for 38 and high risk for 23. On 9 days with no dense fog reported, they warned on 2. The past forecasts were made close to the day, so planning further ahead will be less accurate.

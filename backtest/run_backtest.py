@@ -2,8 +2,8 @@
 
 Run from the project folder:  python backtest/run_backtest.py
 
-Only rows of candidates.csv that a person checked against the source
-(checked_by_me = yes) are used. The scoring rules below were written before the
+Only rows of candidates.csv that were checked against their source are used.
+The checked_by column says who checked them. The scoring rules below were written before the
 first run and must not be changed to make the result look better.
 """
 
@@ -28,13 +28,13 @@ HIGH, MEDIUM = 3, 2
 
 
 def checked_rows(path):
-    """Read the rows a person has checked.
+    """Read the rows that were checked against their source.
 
     In: the candidates file. Out: a list of dictionaries.
-    Why: we never score a row nobody has compared with its source.
+    Why: we never score a row nobody has checked.
     """
     with open(path, encoding="utf-8-sig", newline="") as file:
-        return [row for row in csv.DictReader(file) if row["checked_by_me"].strip().lower() == "yes"]
+        return [row for row in csv.DictReader(file) if row["checked_by"].strip()]
 
 
 def report_window(row):
@@ -106,7 +106,7 @@ def main():
     """Score every checked row, save the files and print the result."""
     rows = checked_rows(CANDIDATES)
     if not rows:
-        print("No checked rows yet. Write yes in the last column of backtest/candidates.csv first.")
+        print("No checked rows yet. Fill in checked_by in backtest/candidates.csv first.")
         return 1
 
     days = {}

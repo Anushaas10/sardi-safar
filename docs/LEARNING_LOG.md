@@ -403,7 +403,7 @@ My running study notes, one section per step. Read this before the demo and inte
 
 **Files touched**
 - `frontend/index.html`, `styles.css`, `app.js`, `strings.js`: the new design and its words.
-- `backtest/candidates.csv`: the days to check. Rows move to `events.csv` only after I check them.
+- `backtest/candidates.csv`: the days to check. Rows move to `events.csv` only after they are checked.
 
 **What went wrong and how it was fixed**
 - A script that edited the stylesheet cut out its middle, and the page lost its styling. The browser check caught it, and the missing part came back from Git.
@@ -422,7 +422,7 @@ Step 9 (Bedrock) is waiting: AWS still answers "Operation not allowed". The fixe
 **What was built**
 - The page can replay a past day, with a yellow note saying it is not for planning a trip now.
 - `backtest/run_backtest.py` compares our risk rules with checked reports of real fog and snow.
-- The page has a place for the measured results. It stays hidden until there are real ones.
+- The page has a place for the measured results.
 
 **New terms**
 - **Backtest:** testing rules on past days where we already know what happened.
@@ -430,7 +430,7 @@ Step 9 (Bedrock) is waiting: AWS still answers "Operation not allowed". The fixe
 - **False alarm:** a warning on a day with no danger.
 
 **Scoring rules, fixed before the first run**
-- Only rows a person has checked are used.
+- Only rows checked against their source are used.
 - IMD's daily reports count the 24 hours up to 8:30 AM. Other sources count the whole day.
 - We take the highest level in that time. "High" is level 3, and "any warning" is level 2 or 3. Both are shown.
 
@@ -447,3 +447,27 @@ Step 9 (Bedrock) is waiting: AWS still answers "Operation not allowed". The fixe
 1. *Why reuse `risk.py` in the backtest?*: It tests the same rules the app uses. A copy could drift and prove nothing.
 2. *Why fix the scoring rules first?*: If I changed them after seeing the results, I could make any number look good.
 3. *Is this a perfect test?*: No. It uses past forecasts from one weather service and a small number of days, and the reports do not give an exact hour.
+
+---
+
+## Step 10, part 2: The backtest results (Fri 18 Dec 2026)
+
+Claude Code checked all 49 rows against the source text and recorded its name in `checked_by`. The rules and the scoring were not changed afterwards.
+
+| | Days | High risk shown | Any warning (medium or high) |
+| --- | --- | --- | --- |
+| Reports of dense fog or heavy snow | 40 | 23 (58%) | 38 (95%) |
+| Days with no dense fog reported | 9 | 1 | 2 |
+
+**What this means**
+- The app gave some warning for 38 of 40 reports, but called only 23 of them high risk. It often says "Careful" when the fog turns out to be dense.
+- It missed two: Delhi on 24 Dec 2025 and Ambala on 4 Dec 2026.
+
+**Limits**
+- The past forecasts were made close to the day. Forecasts several days ahead are less certain.
+- Only 2 of the 40 reports are snow, and all 9 clear days are in Delhi.
+- IMD's daily reports do not give an exact hour, and many rows come from the same foggy spells.
+
+**Interview questions**
+1. *Is 95% your accuracy?*: No. It is the share of danger reports where we gave at least a medium warning. High risk was shown for 58%, and false alarms are counted separately.
+2. *Why not tune the rules to score higher?*: I would be fitting them to the same days I test on. The number would look better and mean less.

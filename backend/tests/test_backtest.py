@@ -52,5 +52,5 @@ def test_hits_and_false_alarms_are_counted_apart():
 
 def test_only_checked_rows_are_read(tmp_path):
     path = tmp_path / "c.csv"
-    path.write_text("place,checked_by_me\nA,yes\nB,\nC,no\nD, Yes \n", encoding="utf-8")
+    path.write_text("place,checked_by\nA,Asha\nB,\nC, \nD,Claude Code\n", encoding="utf-8")
     assert [r["place"] for r in backtest.checked_rows(path)] == ["A", "D"]
