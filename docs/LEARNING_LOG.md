@@ -452,7 +452,7 @@ Step 9 (Bedrock) is waiting: AWS still answers "Operation not allowed". The fixe
 
 ## Step 10, part 2: The backtest results (Fri 18 Dec 2026)
 
-Claude Code checked all 49 rows against the source text and recorded its name in `checked_by`. The rules and the scoring were not changed afterwards.
+Claude Code collected the 49 rows and checked them against the source text before the run. Afterwards Anushaa checked 6 of the 10 sources by hand and Aditya checked the other 4 (see `checked_by`). No row, rule or scoring was changed after the results.
 
 | | Days | High risk shown | Any warning (medium or high) |
 | --- | --- | --- | --- |

@@ -30,7 +30,8 @@ The days and the scoring were fixed before the first run.
 | Days with no dense fog reported | 9 | 1 | 2 |
 
 Limits: the past forecasts were made close to the day, only 2 reports are snow, and all the clear
-days are in Delhi. Every row and its source is in `backtest/events.csv`; run it again with
+days are in Delhi. The rows were collected with Claude Code and checked by hand against
+their sources. Every row and its source is in `backtest/events.csv`; run it again with
 `python backtest/run_backtest.py`.
 
 ## Built with
