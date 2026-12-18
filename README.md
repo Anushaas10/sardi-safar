@@ -38,7 +38,7 @@ their sources. Every row and its source is in `backtest/events.csv`; run it agai
 
 ## Built with
 
-- AWS Lambda, Amazon API Gateway, Amazon Location Service, Amazon DynamoDB, AWS Step Functions and AWS Amplify Hosting (more services listed as each one is added and working)
+- AWS Lambda, Amazon API Gateway, Amazon Location Service, Amazon DynamoDB, AWS Step Functions, Amazon Polly and AWS Amplify Hosting (more services listed as each one is added and working)
 - AWS SAM (Serverless Application Model) for infrastructure
 - Python 3.12
 - Weather data: [Open-Meteo](https://open-meteo.com/)
@@ -60,4 +60,5 @@ their sources. Every row and its source is in `backtest/events.csv`; run it agai
 - [x] Step 7: Step Functions workflow that plans a full trip
 - [x] Step 8: Web page in English and Hindi, live on AWS Amplify
 - [x] Step 10: Replay of past days, and a backtest on real reports
+- [x] Step 11: Listen to the Hindi summary
 - [x] Extra: Route map coloured by risk, and links for travellers
