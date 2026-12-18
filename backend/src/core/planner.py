@@ -170,7 +170,7 @@ def format_hours(first, last):
     (first_number, first_half), (last_number, last_half) = parts(first), parts(last)
     if first == last:
         return f"{first_number} {first_half}"
-    if first_half == last_half:
+    if first_half == last_half and first != 0:  # "12 AM–10 AM" is clearer than "12–10 AM"
         return f"{first_number}–{last_number} {last_half}"
     return f"{first_number} {first_half}–{last_number} {last_half}"
 
@@ -216,6 +216,24 @@ def worst_stretches(options, limit=MAX_WORST_STRETCHES):
     return chosen[:limit]
 
 
+def hours_around(hour, risky_hours):
+    """Find the one spell of bad hours that includes a given hour.
+
+    In: the hour to start from, and all the risky hours that day.
+    Out: the first and last hour of that spell.
+    Why: fog at 6 AM and again at 11 PM is two spells, not one all-day fog.
+         Departures are 2 hours apart, so a gap of 2 hours is the same spell.
+    """
+    first = last = hour
+    for other in sorted(risky_hours):
+        if last < other <= last + 2:
+            last = other
+    for other in sorted(risky_hours, reverse=True):
+        if first - 2 <= other < first:
+            first = other
+    return first, last
+
+
 def describe_stretch(date, kind, stops_per_point):
     """Summarise one risky stretch of road.
 
@@ -225,13 +243,15 @@ def describe_stretch(date, kind, stops_per_point):
     """
     stops = [stop for stops in stops_per_point for stop in stops]
     worst = max(stops, key=lambda stop: stop["level"])
-    hours = [stop["eta"].hour for stop in stops]
+    first, last = hours_around(worst["eta"].hour, {s["eta"].hour for s in stops if s["level"] == worst["level"]})
     return {
         "place": None,
         "kind": kind,
         "level": worst["level"],
         "date": date.isoformat(),
-        "hours": format_hours(min(hours), max(hours)),
+        "hours": format_hours(first, last),
+        "hour_from": first,
+        "hour_to": last,
         "km_from": stops[0]["km"],
         "km_to": stops[-1]["km"],
         "lat": worst["lat"],

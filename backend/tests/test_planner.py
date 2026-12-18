@@ -5,7 +5,7 @@ from datetime import date, datetime, timedelta
 import pytest
 
 from core.planner import (
-    arrival_hour, best_option, departure_options, drives_at_night, format_hours, label_for, plan_trip,
+    arrival_hour, best_option, departure_options, drives_at_night, format_hours, hours_around, label_for, plan_trip,
 )
 
 DAY = date(2026, 12, 29)
@@ -135,6 +135,23 @@ def test_worst_stretch_joins_neighbours_and_skips_repeats_on_other_days():
     assert (worst[0]["date"], worst[0]["hours"]) == ("2026-12-29", "5–8 AM")
 
 
+def test_two_foggy_spells_are_not_joined_into_one():
+    hours = [5, 6, 7, 8, 20, 22]
+    foggy = {f"2026-12-29T{h:02d}:00": {"visibility": 80} for h in hours}
+    worst = plan([forecast(changes=foggy), forecast(), forecast()])["worst"]
+    assert worst[0]["hours"] == "6–8 AM"  # departures at 6 and 8 AM meet the morning fog
+
+
+@pytest.mark.parametrize("hour, risky, expected", [
+    (6, {4, 6, 8, 20, 22}, (4, 8)),
+    (20, {4, 6, 8, 20, 22}, (20, 22)),
+    (6, {6}, (6, 6)),
+    (6, {5, 6, 7, 10}, (5, 7)),
+])
+def test_hours_around(hour, risky, expected):
+    assert hours_around(hour, risky) == expected
+
+
 def test_separate_risky_points_are_separate_stretches():
     foggy = {"2026-12-29T12:00": {"visibility": 80}, "2026-12-29T14:00": {"visibility": 80}}
     worst = plan([forecast(changes=foggy), forecast(), forecast(changes=foggy)])["worst"]
@@ -142,7 +159,7 @@ def test_separate_risky_points_are_separate_stretches():
 
 
 @pytest.mark.parametrize("first, last, text", [
-    (5, 8, "5–8 AM"), (11, 14, "11 AM–2 PM"), (6, 6, "6 AM"), (0, 0, "12 AM"), (12, 13, "12–1 PM"),
+    (5, 8, "5–8 AM"), (11, 14, "11 AM–2 PM"), (6, 6, "6 AM"), (0, 0, "12 AM"), (12, 13, "12–1 PM"), (0, 10, "12 AM–10 AM"),
 ])
 def test_hours_read_naturally(first, last, text):
     assert format_hours(first, last) == text

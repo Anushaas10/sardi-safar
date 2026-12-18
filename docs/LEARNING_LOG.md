@@ -259,3 +259,43 @@ My running study notes, one section per step. Read this before the demo and inte
 1. *Why store forecasts in DynamoDB instead of passing them through the workflow?*: Step Functions carries at most 256 KB between steps. Lucknow to Srinagar has 65 points at about 8 KB each for 5 days, roughly 520 KB. So only the keys travel.
 2. *Why check the expiry time in code when TTL exists?*: DynamoDB can delete expired items days late. The check makes sure I never use an old forecast.
 3. *Why keep live forecasts for only 1 hour?*: Forecasts are updated during the day. Past weather does not change, so replay data can stay for 30 days.
+
+---
+
+## Step 7: The workflow (Fri 18 Dec 2026)
+
+**What was built**
+- A Step Functions workflow that gets the route, fetches weather for several batches at once, scores every departure and writes a summary.
+- `POST /trips` starts a trip and replies at once; `GET /trips/{id}` says whether it is ready.
+- Measured from my laptop: Delhi to Manali took 2.4 to 2.5 s, and Lucknow to Srinagar (65 points, 5 days) took 3.5 s, with the functions and some weather already warm.
+
+**New terms**
+- **Step Functions:** AWS's service for running steps in order, with retries and a live diagram.
+- **State machine:** the workflow's definition: each step and what comes next.
+- **Execution:** one run of the workflow. Ours is named after the trip id.
+- **Map state:** does the same job for many items at the same time (up to 5 batches for us).
+- **Retry / Catch:** try again after a temporary problem / where to go if it still fails.
+- **Polling:** asking again every couple of seconds until the answer is ready.
+- **Asynchronous:** reply now, do the work in the background.
+- **Status codes:** 202 = accepted and working on it, 400 = wrong input, 404 = not found.
+
+**Files touched**
+- `backend/statemachine/trip.asl.json`: the workflow.
+- `backend/src/handlers/start_trip.py`: checks the request and starts the workflow.
+- `backend/src/handlers/score_trip.py`: runs the planner on the saved weather and saves the result.
+- `backend/src/handlers/summarize.py`: writes the summary (pre-written text for now).
+- `backend/src/handlers/get_trip.py`: returns the status and result.
+- `backend/src/core/trip_request.py`: checks what visitors send.
+- `backend/src/core/fallback.py`: English and Hindi template summaries.
+- `backend/src/trip_store.py`: saves and reads trips in DynamoDB.
+- `backend/src/place_names.py`: turns coordinates into place names.
+- `backend/src/web.py`: builds web replies.
+- `backend/src/core/planner.py`: fixed the hours of risky stretches.
+
+**What went wrong and how it was fixed**
+- A result said "dense fog, 12 AM-11 PM", because two separate foggy spells were joined. `hours_around()` now keeps only one spell.
+
+**Interview questions**
+1. *Why reply before the trip is ready?*: Planning takes a few seconds and depends on other services. Replying at once keeps the page responsive, and the workflow can retry in the background.
+2. *Why Step Functions instead of one big Lambda?*: Each step is small, has its own permissions and retries, batches run at the same time, and I can see exactly where a run failed.
+3. *What happens if Open-Meteo is down?*: The step is retried up to 3 times. If it still fails, the trip is marked FAILED and the page shows a friendly message.

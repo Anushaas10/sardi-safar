@@ -19,7 +19,7 @@ status. Always check official police, NHAI and IMD advisories before you travel.
 
 ## Built with
 
-- AWS Lambda, Amazon API Gateway, Amazon Location Service and Amazon DynamoDB (more services listed as each one is added and working)
+- AWS Lambda, Amazon API Gateway, Amazon Location Service, Amazon DynamoDB and AWS Step Functions (more services listed as each one is added and working)
 - AWS SAM (Serverless Application Model) for infrastructure
 - Python 3.12
 - Weather data: [Open-Meteo](https://open-meteo.com/)
@@ -37,3 +37,4 @@ status. Always check official police, NHAI and IMD advisories before you travel.
 - [x] Step 4: First deploy (API Gateway and Lambda)
 - [x] Step 5: Driving route in 20 km points
 - [x] Step 6: Hourly weather with a DynamoDB cache
+- [x] Step 7: Step Functions workflow that plans a full trip

@@ -71,3 +71,17 @@ A: For Delhi to Manali, fetching the weather took 2.87 seconds the first time an
 
 **Q: Why DynamoDB and not a SQL database?**
 A: I only ever look up items by key, which is what DynamoDB does best. It has no server to run, no fixed cost, and deletes old items with TTL.
+
+## The workflow
+
+**Q: Walk me through one request.**
+A: The page sends the trip to API Gateway. A Lambda checks it, saves it as RUNNING and starts a Step Functions run. The run gets the route, fetches weather for several batches at once, scores every departure and writes a summary. The page asks every 2 seconds until the status is DONE.
+
+**Q: Why Step Functions instead of one big Lambda?**
+A: Each step is small, with its own permissions and retries. Batches run at the same time, and the console shows exactly where a run failed.
+
+**Q: Why do you not retry every error?**
+A: A network problem may fix itself, so it is worth retrying. Wrong input will not, so a ValueError fails at once with a clear message.
+
+**Q: Tell me about a bug you found.**
+A: A result said "dense fog, 12 AM to 11 PM". The code had joined a morning and a night spell into one range. I changed it to report a single spell and added a test.

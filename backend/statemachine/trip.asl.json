@@ -1,0 +1,118 @@
+{
+  "Comment": "TripPlanner: route, weather for every batch, scoring, summary.",
+  "StartAt": "GetRoute",
+  "TimeoutSeconds": 120,
+  "States": {
+    "GetRoute": {
+      "Comment": "Driving route, cut into 20 km points in batches of 10",
+      "Type": "Task",
+      "Resource": "${GetRouteFunctionArn}",
+      "ResultPath": "$.route",
+      "Retry": [
+        { "ErrorEquals": ["ValueError"], "MaxAttempts": 0 },
+        { "ErrorEquals": ["States.ALL"], "IntervalSeconds": 1, "BackoffRate": 2, "MaxAttempts": 2 }
+      ],
+      "Catch": [{ "ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "MarkFailed" }],
+      "Next": "FetchForecasts"
+    },
+    "FetchForecasts": {
+      "Comment": "Runs once per batch, up to 5 at the same time",
+      "Type": "Map",
+      "ItemsPath": "$.route.batches",
+      "MaxConcurrency": 5,
+      "ItemSelector": {
+        "points.$": "$$.Map.Item.Value",
+        "start_date.$": "$.start_date",
+        "days.$": "$.days",
+        "mode.$": "$.mode"
+      },
+      "ItemProcessor": {
+        "ProcessorConfig": { "Mode": "INLINE" },
+        "StartAt": "FetchForecast",
+        "States": {
+          "FetchForecast": {
+            "Type": "Task",
+            "Resource": "${FetchForecastFunctionArn}",
+            "Retry": [
+              { "ErrorEquals": ["ValueError"], "MaxAttempts": 0 },
+              { "ErrorEquals": ["States.ALL"], "IntervalSeconds": 2, "BackoffRate": 2, "MaxAttempts": 3 }
+            ],
+            "End": true
+          }
+        }
+      },
+      "ResultPath": "$.forecasts",
+      "Catch": [{ "ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "MarkFailed" }],
+      "Next": "ScoreTrip"
+    },
+    "ScoreTrip": {
+      "Comment": "Scores every departure time and saves the result",
+      "Type": "Task",
+      "Resource": "${ScoreTripFunctionArn}",
+      "ResultPath": "$.facts",
+      "Retry": [
+        { "ErrorEquals": ["ValueError"], "MaxAttempts": 0 },
+        { "ErrorEquals": ["States.ALL"], "IntervalSeconds": 1, "BackoffRate": 2, "MaxAttempts": 2 }
+      ],
+      "Catch": [{ "ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "MarkFailed" }],
+      "Next": "Summarize"
+    },
+    "Summarize": {
+      "Comment": "Writes the English and Hindi summary from the computed facts",
+      "Type": "Task",
+      "Resource": "${SummarizeFunctionArn}",
+      "ResultPath": "$.summary",
+      "Retry": [
+        { "ErrorEquals": ["States.ALL"], "IntervalSeconds": 1, "BackoffRate": 2, "MaxAttempts": 1 }
+      ],
+      "Catch": [{ "ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "MarkFailed" }],
+      "Next": "MarkDone"
+    },
+    "MarkDone": {
+      "Comment": "Step Functions writes to DynamoDB directly, with no Lambda",
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:updateItem",
+      "Parameters": {
+        "TableName": "${TripsTableName}",
+        "Key": { "trip_id": { "S.$": "$.trip_id" } },
+        "UpdateExpression": "SET #status = :status, #summary = :summary",
+        "ExpressionAttributeNames": { "#status": "status", "#summary": "summary" },
+        "ExpressionAttributeValues": {
+          ":status": { "S": "DONE" },
+          ":summary": {
+            "M": {
+              "en": { "S.$": "$.summary.en" },
+              "hi": { "S.$": "$.summary.hi" },
+              "source": { "S.$": "$.summary.source" }
+            }
+          }
+        }
+      },
+      "Retry": [{ "ErrorEquals": ["States.ALL"], "IntervalSeconds": 1, "BackoffRate": 2, "MaxAttempts": 2 }],
+      "End": true
+    },
+    "MarkFailed": {
+      "Comment": "Saves the reason, so the page can stop waiting",
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:updateItem",
+      "Parameters": {
+        "TableName": "${TripsTableName}",
+        "Key": { "trip_id": { "S.$": "$.trip_id" } },
+        "UpdateExpression": "SET #status = :status, error_cause = :cause",
+        "ExpressionAttributeNames": { "#status": "status" },
+        "ExpressionAttributeValues": {
+          ":status": { "S": "FAILED" },
+          ":cause": { "S.$": "$.error.Cause" }
+        }
+      },
+      "Retry": [{ "ErrorEquals": ["States.ALL"], "IntervalSeconds": 1, "BackoffRate": 2, "MaxAttempts": 2 }],
+      "Next": "TripFailed"
+    },
+    "TripFailed": {
+      "Comment": "Shows the run as failed in the console",
+      "Type": "Fail",
+      "Error": "TripFailed",
+      "Cause": "See the error_cause saved in the Trips table"
+    }
+  }
+}

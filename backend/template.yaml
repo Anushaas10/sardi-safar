@@ -27,6 +27,11 @@ Resources:
       DefaultRouteSettings:
         ThrottlingRateLimit: 10 # requests per second
         ThrottlingBurstLimit: 20 # short spikes
+      # Starting a trip uses paid map lookups, so it gets a stricter limit.
+      RouteSettings:
+        "POST /trips":
+          ThrottlingRateLimit: 1
+          ThrottlingBurstLimit: 5
 
   # Replies "ok", so we can check that the basics work.
   HealthFunction:
@@ -86,6 +91,125 @@ Resources:
                 - dynamodb:BatchGetItem
                 - dynamodb:BatchWriteItem
               Resource: !GetAtt ForecastCache.Arn
+
+  # One item per planned trip: its status and result.
+  TripsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: trip_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: trip_id
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expires_at # trips are deleted after 7 days
+        Enabled: true
+
+  # Workflow step 3: score every departure time and save the result.
+  ScoreTripFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers/score_trip.handler
+      Timeout: 30
+      Environment:
+        Variables:
+          FORECAST_TABLE: !Ref ForecastCache
+          TRIPS_TABLE: !Ref TripsTable
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:BatchGetItem
+              Resource: !GetAtt ForecastCache.Arn
+            - Effect: Allow
+              Action: dynamodb:UpdateItem
+              Resource: !GetAtt TripsTable.Arn
+            - Effect: Allow
+              Action: geo-places:ReverseGeocode
+              Resource: !Sub "arn:${AWS::Partition}:geo-places:${AWS::Region}::provider/default"
+
+  # Workflow step 4: English and Hindi summary.
+  SummarizeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers/summarize.handler
+
+  # The workflow that runs the four steps in order.
+  TripPlanner:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Type: STANDARD
+      DefinitionUri: statemachine/trip.asl.json
+      # Puts the real names into the ${...} gaps in the workflow file.
+      DefinitionSubstitutions:
+        GetRouteFunctionArn: !GetAtt GetRouteFunction.Arn
+        FetchForecastFunctionArn: !GetAtt FetchForecastFunction.Arn
+        ScoreTripFunctionArn: !GetAtt ScoreTripFunction.Arn
+        SummarizeFunctionArn: !GetAtt SummarizeFunction.Arn
+        TripsTableName: !Ref TripsTable
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: lambda:InvokeFunction
+              Resource:
+                - !GetAtt GetRouteFunction.Arn
+                - !GetAtt FetchForecastFunction.Arn
+                - !GetAtt ScoreTripFunction.Arn
+                - !GetAtt SummarizeFunction.Arn
+            - Effect: Allow
+              Action: dynamodb:UpdateItem
+              Resource: !GetAtt TripsTable.Arn
+
+  # POST /trips: save the trip and start the workflow.
+  StartTripFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers/start_trip.handler
+      Environment:
+        Variables:
+          TRIPS_TABLE: !Ref TripsTable
+          STATE_MACHINE_ARN: !Ref TripPlanner
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:PutItem
+              Resource: !GetAtt TripsTable.Arn
+            - Effect: Allow
+              Action: states:StartExecution
+              Resource: !Ref TripPlanner
+      Events:
+        PostTrip:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /trips
+            Method: POST
+
+  # GET /trips/{id}: status and result of one trip.
+  GetTripFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers/get_trip.handler
+      Environment:
+        Variables:
+          TRIPS_TABLE: !Ref TripsTable
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:GetItem
+              Resource: !GetAtt TripsTable.Arn
+      Events:
+        GetTrip:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /trips/{id}
+            Method: GET
 
 # Values printed after a deploy.
 Outputs:
