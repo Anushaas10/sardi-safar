@@ -267,7 +267,7 @@ My running study notes, one section per step. Read this before the demo and inte
 **What was built**
 - A Step Functions workflow that gets the route, fetches weather for several batches at once, scores every departure and writes a summary.
 - `POST /trips` starts a trip and replies at once; `GET /trips/{id}` says whether it is ready.
-- Measured from my laptop: Delhi to Manali took 2.4 to 2.5 s, and Lucknow to Srinagar (65 points, 5 days) took 3.5 s, with the functions and some weather already warm.
+- Measured from my laptop: Delhi to Manali took 2.4 to 2.5 s, and Lucknow to Srinagar (65 points, 5 days) took 3.5 s, when the functions were already warm. Just after a deploy (cold start) they took 8 to 9 s.
 
 **New terms**
 - **Step Functions:** AWS's service for running steps in order, with retries and a live diagram.
