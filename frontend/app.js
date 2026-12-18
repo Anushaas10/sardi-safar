@@ -133,7 +133,8 @@ function showResult(result) {
   $("answer-day").textContent = best ? dayText(best.depart.slice(0, 10)) : "";
   $("answer-label").replaceChildren(...(best ? [make("span", words().labels[best.label], "tag " + best.label)] : []));
   $("answer-trip").textContent =
-    `${placeText(trip.origin)} → ${placeText(trip.destination)}: ${words().tripFacts(trip.distance_km, trip.duration_h)}`;
+    `${placeText(trip.origin)} → ${placeText(trip.destination)}`;
+  showFacts(trip, best ? result.strip : []);
   if (!best) return;
   showGrid(result.grid, best);
   showStrip(result.strip);
@@ -143,11 +144,23 @@ function showResult(result) {
   showMap(result); // in map.js; hides itself if the map is not available
 }
 
-// Temperature range, and links that open other apps with this trip filled in.
-function showLinks({ trip, strip, summary }) {
+// The key numbers of the trip, as a small table of names and values.
+function showFacts(trip, strip) {
+  const facts = [
+    [words().distance, words().km(trip.distance_km)],
+    [words().driveTime, words().hours(trip.duration_h)],
+  ];
   const temps = strip.map((point) => point.temp).filter((temp) => temp !== undefined);
-  $("temperatures").textContent = temps.length ? words().temperatures(Math.min(...temps), Math.max(...temps)) : "";
+  if (temps.length) facts.push([words().temperature, words().range(Math.min(...temps), Math.max(...temps))]);
+  $("facts").replaceChildren(...facts.map(([name, value]) => {
+    const row = make("div");
+    row.append(make("dt", name), make("dd", value));
+    return row;
+  }));
+}
 
+// Links that open other apps with this trip filled in.
+function showLinks({ trip, summary }) {
   const search = (text) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(text);
   const route = new URLSearchParams({
     api: 1, origin: trip.origin + ", India", destination: trip.destination + ", India", travelmode: "driving",
@@ -263,6 +276,7 @@ async function onSubmit(event) {
   if ($("origin").value === $("destination").value) return showError(words().errorSame);
 
   $("result").hidden = true;
+  $("how").hidden = true;
   lastResult = null;
   showWaiting(true);
   try {

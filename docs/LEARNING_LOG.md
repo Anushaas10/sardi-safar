@@ -386,3 +386,29 @@ My running study notes, one section per step. Read this before the demo and inte
 3. *Why check the weather at the arrival hour?*: Fog at 6 AM does not matter at a place you reach at noon.
 4. *How do you limit cost and abuse?*: The API is throttled, data expires, and there is a budget alert.
 5. *What is the biggest limit?*: It is an estimate from forecasts, not live road status, and the page says so.
+
+---
+
+## Extra: New page design and backtest sources (Fri 18 Dec 2026)
+
+**What was built**
+- A new look: a title over foggy hills, matching cards, and two columns on a laptop.
+- A "How it works" section in three steps, for people who have never seen the app.
+- `backtest/candidates.csv`: 49 sourced days (38 fog, 2 snow, 9 clear) to check by hand before the backtest.
+
+**New terms**
+- **CSS grid:** a way to lay out a page in rows and columns.
+- **Media query:** a CSS rule that applies only at some screen sizes, such as two columns on a laptop.
+- **Control day:** a day without the problem. It shows whether the app raises false alarms.
+
+**Files touched**
+- `frontend/index.html`, `styles.css`, `app.js`, `strings.js`: the new design and its words.
+- `backtest/candidates.csv`: the days to check. Rows move to `events.csv` only after I check them.
+
+**What went wrong and how it was fixed**
+- A script that edited the stylesheet cut out its middle, and the page lost its styling. The browser check caught it, and the missing part came back from Git.
+
+**Interview questions**
+1. *How did you choose the backtest days?*: I took every matching reading for our cities from a set of IMD reports, before looking at what the app says. That avoids picking only the days where it does well.
+2. *What are the limits of this data?*: IMD's daily reports cover the 24 hours up to 8:30 AM, not one exact hour. The clear days are all in Delhi and mean "no dense fog was listed".
+3. *How does one page fit phones and laptops?*: The cards stack in one column, and a media query switches to two columns on wider screens.

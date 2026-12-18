@@ -7,40 +7,52 @@
   <meta name="description" content="Find the departure time with the least fog and snow risk for a winter road trip in north India.">
   <meta name="theme-color" content="#00523b">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2300523b'/><path d='M13 27 15 5h2l2 22z' fill='%23ffc629'/></svg>">
-  <!-- Mukta draws English and Hindi in one matching style. -->
+  <!-- Both fonts draw English and Hindi: Tiro for headings, Mukta for everything else. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Tiro+Devanagari+Hindi&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="top">
-    <div>
-      <h1>Sardi Safar <span lang="hi">सर्दी सफ़र</span></h1>
-      <p data-text="tagline"></p>
+  <header class="hero">
+    <div class="top">
+      <p class="name">Sardi Safar <span lang="hi">सर्दी सफ़र</span></p>
+      <div class="languages" role="group" aria-label="Language / भाषा">
+        <button type="button" data-lang="en" lang="en">English</button>
+        <button type="button" data-lang="hi" lang="hi">हिंदी</button>
+      </div>
     </div>
-    <div class="languages" role="group" aria-label="Language / भाषा">
-      <button type="button" data-lang="en" lang="en">English</button>
-      <button type="button" data-lang="hi" lang="hi">हिंदी</button>
-    </div>
+    <h1 data-text="tagline"></h1>
+    <!-- Hills fading into fog. Only decoration, so screen readers skip it. -->
+    <svg class="hills" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#2a6f5b" d="M0 120 130 62l90 44 150-92 120 78 110-46 140 84 130-70 120 56 110-48 100 52v80H0z"/>
+      <path fill="#6f9f91" d="M0 152l160-44 130 34 170-60 150 58 170-40 150 46 140-38 130 32v60H0z"/>
+      <path fill="#e9eff1" d="M0 178c180-26 330-22 520-6s400 18 680-12v40H0z"/>
+    </svg>
   </header>
 
   <main>
     <!-- 1. The trip form -->
-    <form id="trip-form" class="panel">
-      <div class="pair">
+    <form id="trip-form" class="card">
+      <div class="fields">
         <label><span data-text="from"></span><select id="origin" required></select></label>
         <label><span data-text="to"></span><select id="destination" required></select></label>
-      </div>
-      <div class="pair">
         <label><span data-text="startDate"></span><input id="start-date" type="date" required></label>
         <label><span data-text="days"></span>
           <select id="days"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
         </label>
       </div>
-      <label class="check"><input id="avoid-night" type="checkbox" checked><span data-text="avoidNight"></span></label>
-      <button id="submit" class="go" type="submit" data-text="submit"></button>
+      <div class="form-end">
+        <label class="check"><input id="avoid-night" type="checkbox" checked><span data-text="avoidNight"></span></label>
+        <button id="submit" class="go" type="submit" data-text="submit"></button>
+      </div>
     </form>
+
+    <!-- Shown until the first trip is planned. -->
+    <section id="how" class="how">
+      <h2 data-text="how"></h2>
+      <ol><li data-text="how1"></li><li data-text="how2"></li><li data-text="how3"></li></ol>
+    </section>
 
     <!-- 2. Messages while waiting, or when something goes wrong.
          role="status" and role="alert" make screen readers speak them. -->
@@ -49,55 +61,57 @@
 
     <!-- 3. The result. The answer always comes first. -->
     <div id="result" hidden>
-      <section id="answer" class="sign" tabindex="-1" aria-labelledby="answer-title">
-        <h2 id="answer-title"></h2>
-        <p id="answer-time" class="sign-time"></p>
-        <p id="answer-day" class="sign-day"></p>
-        <p id="answer-label"></p>
-        <p id="answer-trip" class="sign-trip"></p>
-      </section>
-
-      <section class="summary">
-        <p id="summary"></p>
-        <p id="summary-source" class="help"></p>
-      </section>
-
-      <div id="details">
-        <section id="map-section" hidden>
-          <h2 data-text="map"></h2>
-          <div id="map"></div>
-          <p class="help" data-text="mapHelp"></p>
+      <div class="lead">
+        <section id="answer" class="sign" tabindex="-1" aria-labelledby="answer-title">
+          <h2 id="answer-title"></h2>
+          <p id="answer-time" class="sign-time"></p>
+          <p id="answer-day" class="sign-day"></p>
+          <p id="answer-label"></p>
+          <p id="answer-trip" class="sign-trip"></p>
         </section>
 
-        <section>
-          <h2 data-text="plan"></h2>
-          <p id="temperatures"></p>
-          <div id="links" class="links"></div>
+        <section class="card">
+          <h2 data-text="summaryTitle"></h2>
+          <p id="summary"></p>
+          <p id="summary-source" class="help"></p>
+          <dl id="facts" class="facts"></dl>
         </section>
+      </div>
 
-        <section>
+      <div id="details" class="details">
+        <section class="card wide">
           <h2 data-text="grid"></h2>
-          <div id="grid"></div>
+          <div id="grid" class="days"></div>
           <p class="help" data-text="gridHelp"></p>
         </section>
 
-        <section>
-          <h2 data-text="strip"></h2>
+        <section class="card wide">
+          <h2 data-text="map"></h2>
+          <div id="map-section" hidden>
+            <div id="map"></div>
+            <p class="help" data-text="mapHelp"></p>
+          </div>
+          <h3 data-text="strip"></h3>
           <div id="strip" class="strip" role="img"></div>
           <div id="strip-places" class="strip-places"></div>
           <ul id="legend" class="legend"></ul>
           <p class="help" data-text="stripHelp"></p>
         </section>
 
-        <section id="worst-section">
+        <section id="worst-section" class="card">
           <h2 data-text="worst"></h2>
           <ul id="worst" class="worst"></ul>
           <p class="help" data-text="worstHelp"></p>
         </section>
 
-        <section>
+        <section class="card">
           <h2 data-text="checklist"></h2>
           <ul id="checklist" class="checklist"></ul>
+        </section>
+
+        <section class="card wide">
+          <h2 data-text="plan"></h2>
+          <div id="links" class="links"></div>
         </section>
       </div>
     </div>
