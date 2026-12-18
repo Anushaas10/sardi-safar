@@ -1,0 +1,48 @@
+# Every AWS resource for Sardi Safar is described in this one file.
+# `sam build` packages the code; `sam deploy` creates or updates the resources.
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Sardi Safar - winter road-trip planner for north India
+
+# Settings shared by every Lambda function below.
+Globals:
+  Function:
+    Runtime: python3.12
+    CodeUri: src/
+    Timeout: 10 # seconds before AWS stops a stuck function
+    MemorySize: 256 # MB
+
+Resources:
+  # The public front door of the app.
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      # CORS: which websites may call this API from a browser.
+      # "*" means any site. Step 13 limits this to our own page.
+      CorsConfiguration:
+        AllowOrigins: ["*"]
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [content-type]
+      # Throttling: protects us from floods of requests and surprise costs.
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 10 # requests per second
+        ThrottlingBurstLimit: 20 # short spikes
+
+  # Replies "ok", so we can check that the basics work.
+  HealthFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers/health.handler
+      Events:
+        GetHealth:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /health
+            Method: GET
+
+# Values printed after a deploy.
+Outputs:
+  ApiUrl:
+    Description: Base address of the API
+    Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com"

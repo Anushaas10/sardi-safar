@@ -1,0 +1,13 @@
+# Saved answers for the SAM commands, so we do not retype them. No secrets here.
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "sardi-safar"
+region = "ap-south-1"
+# SAM keeps the uploaded code in a storage bucket that it creates itself.
+resolve_s3 = true
+s3_prefix = "sardi-safar"
+# Allows the stack to create the permission roles our functions need.
+capabilities = "CAPABILITY_IAM"
+# Show the list of changes and ask before making them.
+confirm_changeset = true

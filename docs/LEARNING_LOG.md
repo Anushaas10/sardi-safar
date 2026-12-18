@@ -153,3 +153,44 @@ My running study notes, one section per step. Read this before the demo and inte
 1. *How is a departure time scored?*: Each road point gets a risk level at the hour I would reach it. Levels 0 to 3 cost 0, 1, 3 and 10, times 20 km. The lowest total wins, and a tie goes to the earliest departure.
 2. *Why keep this code free of AWS?*: It can be tested in under a second on a laptop, and the same code runs in Lambda, replay mode and the backtest.
 3. *What happens if the forecast is missing for part of the drive?*: That departure is dropped. Calling it "Safe" without data would be dangerous.
+
+---
+
+## Step 4: First deploy (Fri 18 Dec 2026)
+
+**What was built**
+- A `/health` address on the internet that replies "ok", running on AWS Lambda.
+- One template file that describes every AWS resource, and saved deploy settings.
+- Checked live: status 200, throttling at 10 requests per second, and logs in CloudWatch.
+
+**New terms**
+- **Lambda function:** a small piece of code AWS runs when something calls it; no server to manage.
+- **API Gateway:** the front door that gives my code a web address.
+- **SAM (Serverless Application Model):** AWS's open-source tool that builds and deploys from one file.
+- **CloudFormation:** the AWS service that creates everything in the template as one group.
+- **Stack:** that group of resources. I can update or delete it as one thing.
+- **Output:** a value the stack prints after a deploy, such as the API address.
+- **IAM role:** the permissions a Lambda function has. This one can only write logs.
+- **CloudWatch Logs:** where AWS keeps what my code prints.
+- **Cold start:** the extra time when AWS prepares a function that has not run recently.
+- **CORS:** the rule for which websites may call my API from a browser.
+- **Throttling:** a limit on requests per second.
+- **S3 bucket:** file storage; SAM uploads my packaged code there.
+
+**Files touched**
+- `backend/src/handlers/health.py`: replies "ok".
+- `backend/template.yaml`: describes every AWS resource.
+- `backend/samconfig.toml`: saved deploy settings.
+- `backend/tests/test_health.py`: tests the reply.
+
+**Commands used**
+- `sam validate --lint`: check the template for mistakes.
+- `sam build`: package the code and its Python packages.
+- `sam deploy`: create or update everything in AWS.
+- `sam logs --stack-name sardi-safar`: read the logs.
+- `sam delete`: remove the stack (do not run this before the judging is over).
+
+**Interview questions**
+1. *What happens when someone opens /health?*: API Gateway receives the request and calls the Lambda function. The function returns JSON, and API Gateway sends it back.
+2. *Why describe resources in a template instead of clicking in the console?*: It is repeatable, saved in Git, and can be deployed or deleted with one command.
+3. *What is a cold start?*: If a function has not run recently, AWS first has to prepare it. My first call took about 0.9 seconds in total and the second about 0.1.

@@ -19,7 +19,7 @@ status. Always check official police, NHAI and IMD advisories before you travel.
 
 ## Built with
 
-- AWS (services listed here as each one is added and working)
+- AWS Lambda and Amazon API Gateway (more services listed as each one is added and working)
 - AWS SAM (Serverless Application Model) for infrastructure
 - Python 3.12
 - Weather data: [Open-Meteo](https://open-meteo.com/)
@@ -34,3 +34,4 @@ status. Always check official police, NHAI and IMD advisories before you travel.
 - [x] Step 1: Project skeleton
 - [x] Step 2: Checks on outside services
 - [x] Step 3: Risk rules and trip planner, with tests
+- [x] Step 4: First deploy (API Gateway and Lambda)

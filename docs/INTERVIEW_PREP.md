@@ -43,3 +43,14 @@ A: So a short stretch of dense fog counts more than a longer stretch of moderate
 
 **Q: Why use a backup fog signal?**
 A: Visibility forecasts can miss fog. If the air is damp (temperature within 1 degree of the dew point), calm (10 km/h or less) and it is between 21:00 and 10:00, I treat fog as at least medium.
+
+## Deploying on AWS
+
+**Q: Why Lambda instead of a server?**
+A: People plan trips now and then, not all day. Lambda runs only when called, so I pay almost nothing when nobody is using it, and I have no server to maintain.
+
+**Q: How is your infrastructure managed?**
+A: Everything is in one AWS SAM template. `sam deploy` turns it into a CloudFormation stack, so I can recreate or remove the whole backend with one command.
+
+**Q: How do you protect a public API with no login?**
+A: API Gateway throttles it to 10 requests per second with a burst of 20, and a budget alert emails me if costs rise.
