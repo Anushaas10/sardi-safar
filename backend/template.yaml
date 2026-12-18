@@ -41,6 +41,19 @@ Resources:
             Path: /health
             Method: GET
 
+  # Workflow step 1: route from Amazon Location Service, cut into 20 km points.
+  GetRouteFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers/get_route.handler
+      Timeout: 30
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: geo-routes:CalculateRoutes
+              Resource: !Sub "arn:${AWS::Partition}:geo-routes:${AWS::Region}::provider/default"
+
 # Values printed after a deploy.
 Outputs:
   ApiUrl:

@@ -54,3 +54,9 @@ A: Everything is in one AWS SAM template. `sam deploy` turns it into a CloudForm
 
 **Q: How do you protect a public API with no login?**
 A: API Gateway throttles it to 10 requests per second with a burst of 20, and a budget alert emails me if costs rise.
+
+**Q: What does least privilege look like in your project?**
+A: Each Lambda function has its own role. The route function may call `geo-routes:CalculateRoutes` and write logs, and nothing else.
+
+**Q: How do you test code that calls AWS?**
+A: Unit tests use a fake client, so they are fast, free and can create rare cases such as "no route found". Then I run the real function in the cloud.

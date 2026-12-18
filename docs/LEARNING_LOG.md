@@ -194,3 +194,35 @@ My running study notes, one section per step. Read this before the demo and inte
 1. *What happens when someone opens /health?*: API Gateway receives the request and calls the Lambda function. The function returns JSON, and API Gateway sends it back.
 2. *Why describe resources in a template instead of clicking in the console?*: It is repeatable, saved in Git, and can be deployed or deleted with one command.
 3. *What is a cold start?*: If a function has not run recently, AWS first has to prepare it. My first call took about 0.9 seconds in total and the second about 0.1.
+
+---
+
+## Step 5: Route function (Fri 18 Dec 2026)
+
+**What was built**
+- A Lambda that gets the driving route from Amazon Location Service and cuts it into 20 km points, in batches of 10.
+- Its own IAM role with one AWS permission: `geo-routes:CalculateRoutes` (plus writing logs).
+- Run in the cloud: Delhi to Manali gives 519 km and 27 points; an unknown city gives a clear error.
+
+**New terms**
+- **Amazon Location Service:** AWS's maps service, for routes and place names.
+- **IAM policy:** a list of exactly what a function may do.
+- **Least privilege:** give only the permissions that are needed.
+- **Invoke:** to run a Lambda function.
+- **Mock (or fake):** a stand-in for a real service, so tests are fast, free and offline.
+- **Batch:** a small group of items handled together.
+
+**Files touched**
+- `backend/src/core/cities.py`: finds a preset city by its id.
+- `backend/src/handlers/get_route.py`: the route Lambda.
+- `backend/tests/test_get_route.py`: tests it with a fake map service.
+- `backend/template.yaml`: adds the function and its permission.
+
+**Commands used**
+- `sam build` then `sam deploy`: package and update the stack. Only changed resources are touched.
+- `aws lambda invoke --function-name <name> --payload <json> out.json`: run a function in the cloud.
+
+**Interview questions**
+1. *Why does each function have its own role?*: If one function is misused, it can only do its own small job. The route function cannot read data or send email.
+2. *Why create the boto3 client outside the handler?*: Lambda keeps the program in memory between calls, so the client and its connection are reused and later calls are faster.
+3. *Why split the points into batches?*: The workflow can fetch weather for several batches at the same time, which makes the app faster.
