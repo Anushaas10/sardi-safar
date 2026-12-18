@@ -412,3 +412,38 @@ My running study notes, one section per step. Read this before the demo and inte
 1. *How did you choose the backtest days?*: I took every matching reading for our cities from a set of IMD reports, before looking at what the app says. That avoids picking only the days where it does well.
 2. *What are the limits of this data?*: IMD's daily reports cover the 24 hours up to 8:30 AM, not one exact hour. The clear days are all in Delhi and mean "no dense fog was listed".
 3. *How does one page fit phones and laptops?*: The cards stack in one column, and a media query switches to two columns on wider screens.
+
+---
+
+## Step 10, part 1: Replay mode and the backtest tools (Fri 18 Dec 2026)
+
+Step 9 (Bedrock) is waiting: AWS still answers "Operation not allowed". The fixed summary is used meanwhile.
+
+**What was built**
+- The page can replay a past day, with a yellow note saying it is not for planning a trip now.
+- `backtest/run_backtest.py` compares our risk rules with checked reports of real fog and snow.
+- The page has a place for the measured results. It stays hidden until there are real ones.
+
+**New terms**
+- **Backtest:** testing rules on past days where we already know what happened.
+- **Hit rate:** out of the days with real danger, how many we warned about.
+- **False alarm:** a warning on a day with no danger.
+
+**Scoring rules, fixed before the first run**
+- Only rows a person has checked are used.
+- IMD's daily reports count the 24 hours up to 8:30 AM. Other sources count the whole day.
+- We take the highest level in that time. "High" is level 3, and "any warning" is level 2 or 3. Both are shown.
+
+**Files touched**
+- `backtest/run_backtest.py`: scores the days. `backend/tests/test_backtest.py`: 9 tests for it.
+- `frontend/index.html`, `app.js`, `strings.js`, `styles.css`: the replay choice and the results box.
+- `frontend/backtest.json`: the results. Empty for now.
+
+**Commands used**
+- `python backtest/run_backtest.py`: score the checked days.
+- `pytest`: run all 189 tests.
+
+**Interview questions**
+1. *Why reuse `risk.py` in the backtest?*: It tests the same rules the app uses. A copy could drift and prove nothing.
+2. *Why fix the scoring rules first?*: If I changed them after seeing the results, I could make any number look good.
+3. *Is this a perfect test?*: No. It uses past forecasts from one weather service and a small number of days, and the reports do not give an exact hour.

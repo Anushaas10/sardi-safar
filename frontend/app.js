@@ -7,10 +7,13 @@ const GIVE_UP_MS = 90000;    // stop asking after 90 seconds
 const MAX_BAD_REPLIES = 4;   // forgive a few failed replies in a row
 const IST_MS = 5.5 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
+const FIRST_REPLAY_DAY = "2025-11-01"; // the API refuses older days
+const FOGGY_DAY = "2025-12-30";        // a good first day to replay
 
 let lang = "en";
 let lastResult = null;       // kept so we can redraw when the language changes
 let waitingTimer = null;
+let backtest = null;         // measured results, from backtest.json
 
 const $ = (id) => document.getElementById(id);
 const words = () => STRINGS[lang];
@@ -134,6 +137,7 @@ function showResult(result) {
   $("answer-label").replaceChildren(...(best ? [make("span", words().labels[best.label], "tag " + best.label)] : []));
   $("answer-trip").textContent =
     `${placeText(trip.origin)} → ${placeText(trip.destination)}`;
+  $("replay-note").hidden = trip.mode !== "replay";
   showFacts(trip, best ? result.strip : []);
   if (!best) return;
   showGrid(result.grid, best);
@@ -250,6 +254,46 @@ function showWorst(worst) {
   }));
 }
 
+// Is the visitor planning a coming trip ("live") or replaying a past day?
+function chosenMode() {
+  return document.querySelector("input[name=mode]:checked").value;
+}
+
+// The words next to the date depend on the mode.
+function showModeWords() {
+  $("date-label").textContent = chosenMode() === "replay" ? words().replayDate : words().startDate;
+}
+
+// Set which dates can be picked. A replay must lie fully in the past.
+function setDates(pickFirstChoice) {
+  const replay = chosenMode() === "replay";
+  const date = $("start-date");
+  date.min = replay ? FIRST_REPLAY_DAY : indiaDate(0);
+  date.max = replay ? indiaDate(-1 - Number($("days").value)) : indiaDate(15); // forecasts reach 15 days ahead
+  if (pickFirstChoice) date.value = replay ? FOGGY_DAY : indiaDate(1);
+  $("replay-help").hidden = !replay;
+  showModeWords();
+}
+
+// Show how the rules did on real past days, with a link to every source.
+function showProof() {
+  const some = backtest && backtest.events > 0;
+  $("proof").hidden = !some;
+  if (!some) return;
+  $("proof-events").textContent = words().proofEvents(backtest);
+  $("proof-clear").textContent = backtest.clear_days ? words().proofClear(backtest) : "";
+  $("proof-list").replaceChildren(...backtest.rows.map((row) => {
+    const item = make("li");
+    const source = make("a", words().source_link);
+    Object.assign(source, { href: row.source_url, target: "_blank", rel: "noopener" });
+    item.append(
+      make("b", `${dayText(row.date)} ${row.date.slice(0, 4)}, ${placeText(row.place)}`),
+      make("span", `${words().reported}: ${row.observed}. ${words().weShowed}: ${words().levels[row.level]}. `),
+      source);
+    return item;
+  }));
+}
+
 // Put the chosen language everywhere, and remember it for the next visit.
 function setLanguage(newLang) {
   lang = newLang;
@@ -264,6 +308,8 @@ function setLanguage(newLang) {
   for (const option of document.querySelectorAll("#origin option, #destination option")) {
     option.textContent = placeText(option.dataset.name);
   }
+  showModeWords();
+  showProof();
   if (lastResult) showResult(lastResult);
 }
 
@@ -284,10 +330,11 @@ async function onSubmit(event) {
       origin: $("origin").value,
       destination: $("destination").value,
       start_date: $("start-date").value,
+      replay_date: $("start-date").value,
       days: Number($("days").value),
       avoid_night: $("avoid-night").checked,
       lang,
-      mode: "live",
+      mode: chosenMode(),
     });
     lastResult = await waitForTrip(tripId);
     showResult(lastResult);
@@ -309,9 +356,9 @@ async function setUp() {
     button.addEventListener("click", () => setLanguage(button.dataset.lang));
   });
 
-  $("start-date").min = indiaDate(0);
-  $("start-date").max = indiaDate(15); // forecasts reach 15 days ahead
-  $("start-date").value = indiaDate(1);
+  setDates(true);
+  document.querySelectorAll("input[name=mode]").forEach((radio) => radio.addEventListener("change", () => setDates(true)));
+  $("days").addEventListener("change", () => setDates(false));
   $("trip-form").addEventListener("submit", onSubmit);
 
   try {
@@ -328,6 +375,11 @@ async function setUp() {
   } catch {
     showError(words().errorNetwork);
   }
+
+  try {
+    backtest = await (await fetch("backtest.json")).json();
+    showProof();
+  } catch { /* the page works without the test results */ }
 }
 
 setUp();

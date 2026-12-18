@@ -34,10 +34,16 @@
   <main>
     <!-- 1. The trip form -->
     <form id="trip-form" class="card">
+      <fieldset class="modes">
+        <legend data-text="mode"></legend>
+        <label><input type="radio" name="mode" value="live" checked><span data-text="modeLive"></span></label>
+        <label><input type="radio" name="mode" value="replay"><span data-text="modeReplay"></span></label>
+      </fieldset>
+      <p id="replay-help" class="help" data-text="replayHelp" hidden></p>
       <div class="fields">
         <label><span data-text="from"></span><select id="origin" required></select></label>
         <label><span data-text="to"></span><select id="destination" required></select></label>
-        <label><span data-text="startDate"></span><input id="start-date" type="date" required></label>
+        <label><span id="date-label"></span><input id="start-date" type="date" required></label>
         <label><span data-text="days"></span>
           <select id="days"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
         </label>
@@ -61,6 +67,7 @@
 
     <!-- 3. The result. The answer always comes first. -->
     <div id="result" hidden>
+      <p id="replay-note" class="note" data-text="replayNote" hidden></p>
       <div class="lead">
         <section id="answer" class="sign" tabindex="-1" aria-labelledby="answer-title">
           <h2 id="answer-title"></h2>
@@ -115,6 +122,15 @@
         </section>
       </div>
     </div>
+
+    <!-- Measured results from backtest/run_backtest.py. Hidden until there are some. -->
+    <section id="proof" class="card proof" hidden>
+      <h2 data-text="proof"></h2>
+      <p id="proof-events"></p>
+      <p id="proof-clear"></p>
+      <details><summary data-text="proofRows"></summary><ul id="proof-list" class="worst"></ul></details>
+      <p class="help" data-text="proofHelp"></p>
+    </section>
   </main>
 
   <footer>

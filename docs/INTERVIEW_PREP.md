@@ -102,3 +102,8 @@ A: Amazon Location supplies the map tiles and MapLibre draws the route on top, c
 
 **Q: Your map key is visible in the browser. Is that a problem?**
 A: Web map keys always are. Mine only loads map tiles, checks the page's address, and expires. The address check can be faked, so I also have a budget alert.
+
+## The backtest
+
+**Q: How do you know the app works?**
+A: I compare its rules with real IMD fog reports and news reports of snow. I chose the days and the scoring before seeing any result, and I show false alarms next to the hits.
