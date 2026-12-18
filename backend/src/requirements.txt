@@ -1,0 +1,3 @@
+# Packages our Lambda functions need in the cloud.
+# The version is pinned so the geo-routes and geo-places clients always exist.
+boto3==1.45.3

@@ -1,0 +1,10 @@
+# Packages needed only on a developer's laptop, never uploaded to Lambda.
+
+# Everything the Lambda functions use.
+-r src/requirements.txt
+
+# Lets boto3 use the temporary credentials created by `aws login`.
+botocore[crt]
+
+# Runs our tests (from Step 3).
+pytest

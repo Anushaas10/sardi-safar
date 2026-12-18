@@ -77,3 +77,45 @@ My running study notes, one section per step. Read this before the demo and inte
 1. *Why is `.venv/` in `.gitignore`?*: It is large and specific to my laptop. Anyone can rebuild it from `requirements.txt`, so only the recipe goes in Git, not the result.
 2. *Why commit small and often?*: Each commit is easy to understand and undo, and the history proves the work was done during the hackathon.
 3. *How do you keep secrets out of a public repo?*: Credentials stay in `~/.aws` on my laptop (via `aws login`), never in code. `.gitignore` blocks `.env`, `*.pem` and `*.key`, and I check `git status` before every commit.
+
+---
+
+## Step 2: Day-1 checks (Fri 18 Dec 2026)
+
+**What was built**
+- Six small scripts that test every outside service before we build on it.
+- `cities.json`: coordinates for 21 preset places, looked up with AWS.
+- Results: route, cities, live weather and Polly work; past weather works for last winter only; Bedrock is blocked.
+
+**New terms**
+- **Spike:** a quick experiment that answers one question; not part of the final app.
+- **API:** a way for one program to ask another for something.
+- **boto3:** the official Python package for talking to AWS.
+- **Client:** the boto3 object for one AWS service, e.g. `boto3.client("polly")`.
+- **Geocoding:** turning a place name into coordinates.
+- **LineString:** a list of points that draws the road on a map.
+- **Amazon Bedrock:** AWS's service for using AI models without running them.
+- **Amazon Polly:** AWS's service that turns text into speech.
+- **Quota:** a limit AWS sets on how much of a service an account can use.
+- **Timeout:** how long to wait before giving up.
+
+**Files touched**
+- `backend/src/requirements.txt`: packages Lambda needs (boto3).
+- `backend/requirements-dev.txt`: extra packages for my laptop only.
+- `spikes/check_bedrock.py`: asks the AI model for one sentence.
+- `spikes/check_route.py`: gets the Delhi to Manali route.
+- `spikes/make_cities.py`: looks up the preset cities and saves them.
+- `spikes/check_forecast.py`: checks the live forecast has the values we need.
+- `spikes/check_history.py`: checks past forecasts for replay mode.
+- `spikes/check_polly.py`: saves one spoken Hindi sentence.
+- `backend/src/core/cities.json`, `frontend/cities.json`: the saved cities.
+- `docs/day1-checks.md`: results and decisions.
+
+**Commands used**
+- `pip install -r backend/requirements-dev.txt`: install every package on the list.
+- `python spikes/<name>.py`: run one check.
+
+**Interview questions**
+1. *Why write spikes before the app?*: They show early what is blocked or wrong. Mine found a blocked Bedrock account and a whole winter of placeholder visibility data.
+2. *How did you know the old visibility data was not real?*: It was 24,140 m for every hour of a month. Real visibility changes from hour to hour.
+3. *What happens if Bedrock stays blocked?*: The app still works. Python computes the risk, and a pre-written English and Hindi template replaces the AI summary.

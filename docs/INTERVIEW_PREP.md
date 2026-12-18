@@ -21,3 +21,14 @@ A: Credentials never go in code or config files. `.gitignore` blocks `.env`, `*.
 
 **Q: Why is the virtual environment not in the repo?**
 A: It is big and laptop-specific. The repo keeps `requirements.txt` (the recipe), and anyone can rebuild the environment from it.
+
+## Data and outside services
+
+**Q: How did you check your weather data was trustworthy?**
+A: I looked at a full month, not one value. Visibility for winter 2023-24 was 24,140 m every hour, which is a placeholder, so I only use last winter for replay and the backtest.
+
+**Q: What does your app do if the AI model is unavailable?**
+A: It still gives a full answer. Python computes every risk, and a pre-written English and Hindi template replaces the summary.
+
+**Q: A lookup service returned a confident but wrong place. What did you do?**
+A: AWS matched "Solang Valley" to a road in another town with a 0.97 score. I added a search hint near Manali and a check that the matched name contains the city name.

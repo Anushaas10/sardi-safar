@@ -1,0 +1,128 @@
+[
+  {
+    "id": "delhi",
+    "name": "Delhi",
+    "lat": 28.63412,
+    "lon": 77.21688
+  },
+  {
+    "id": "chandigarh",
+    "name": "Chandigarh",
+    "lat": 30.70354,
+    "lon": 76.78966
+  },
+  {
+    "id": "ambala",
+    "name": "Ambala",
+    "lat": 30.36422,
+    "lon": 76.80819
+  },
+  {
+    "id": "ludhiana",
+    "name": "Ludhiana",
+    "lat": 30.90724,
+    "lon": 75.84915
+  },
+  {
+    "id": "jalandhar",
+    "name": "Jalandhar",
+    "lat": 31.33083,
+    "lon": 75.59014
+  },
+  {
+    "id": "amritsar",
+    "name": "Amritsar",
+    "lat": 31.6334,
+    "lon": 74.87502
+  },
+  {
+    "id": "jammu",
+    "name": "Jammu",
+    "lat": 32.70267,
+    "lon": 74.87843
+  },
+  {
+    "id": "lucknow",
+    "name": "Lucknow",
+    "lat": 26.85471,
+    "lon": 80.92135
+  },
+  {
+    "id": "agra",
+    "name": "Agra",
+    "lat": 27.19223,
+    "lon": 78.00005
+  },
+  {
+    "id": "jaipur",
+    "name": "Jaipur",
+    "lat": 26.92591,
+    "lon": 75.80677
+  },
+  {
+    "id": "dehradun",
+    "name": "Dehradun",
+    "lat": 30.3097,
+    "lon": 78.0489
+  },
+  {
+    "id": "haridwar",
+    "name": "Haridwar",
+    "lat": 29.9222,
+    "lon": 78.1231
+  },
+  {
+    "id": "mussoorie",
+    "name": "Mussoorie",
+    "lat": 30.45547,
+    "lon": 78.0739
+  },
+  {
+    "id": "nainital",
+    "name": "Nainital",
+    "lat": 29.39368,
+    "lon": 79.45178
+  },
+  {
+    "id": "shimla",
+    "name": "Shimla",
+    "lat": 31.10321,
+    "lon": 77.15844
+  },
+  {
+    "id": "kufri",
+    "name": "Kufri",
+    "lat": 31.09927,
+    "lon": 77.26386
+  },
+  {
+    "id": "manali",
+    "name": "Manali",
+    "lat": 32.23982,
+    "lon": 77.18852
+  },
+  {
+    "id": "solang-valley",
+    "name": "Solang Valley",
+    "lat": 32.31413,
+    "lon": 77.1659
+  },
+  {
+    "id": "dharamshala",
+    "name": "Dharamshala",
+    "lat": 32.21662,
+    "lon": 76.32096
+  },
+  {
+    "id": "srinagar",
+    "name": "Srinagar",
+    "lat": 34.08442,
+    "lon": 74.7991
+  },
+  {
+    "id": "gulmarg",
+    "name": "Gulmarg",
+    "lat": 34.05146,
+    "lon": 74.38243
+  }
+]
