@@ -5,6 +5,7 @@
 const POLL_MS = 2000;        // ask "is it ready?" every 2 seconds
 const GIVE_UP_MS = 90000;    // stop asking after 90 seconds
 const MAX_BAD_REPLIES = 4;   // forgive a few failed replies in a row
+const START_ATTEMPTS = 4;     // how often to try starting a trip when AWS is busy
 const IST_MS = 5.5 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const FIRST_REPLAY_DAY = "2025-11-01"; // the API refuses older days
@@ -101,14 +102,19 @@ async function callApi(path, options) {
 // Start a trip and return its id. Throws an Error with a message to show.
 async function startTrip(trip) {
   let reply;
-  try {
-    reply = await callApi("/trips", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(trip),
-    });
-  } catch {
-    throw new Error(words().errorNetwork);
+  // If AWS is busy with other visitors (429 or 503), wait a moment and try again.
+  for (let attempt = 1; attempt <= START_ATTEMPTS; attempt += 1) {
+    try {
+      reply = await callApi("/trips", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(trip),
+      });
+    } catch {
+      throw new Error(words().errorNetwork);
+    }
+    if (reply.status !== 429 && reply.status !== 503) break;
+    if (attempt < START_ATTEMPTS) await new Promise((resolve) => setTimeout(resolve, 2000 * attempt));
   }
   if (reply.status !== 202) throw new Error(reply.body.error || words().errorNetwork);
   return reply.body.trip_id;

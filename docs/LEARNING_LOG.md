@@ -521,3 +521,11 @@ Claude Code collected the 49 rows and checked them against the source text befor
 **Interview questions**
 1. *How do you know the city locations are right?*: They come from Amazon Location. We read every matched name, which is how we found the wrong Kasol, and tested a driving route from Delhi to each new city.
 2. *Does CORS make the API private?*: No. Only browsers follow it. A script can still call the API, so we use request limits as well.
+
+### Testing the live site with many trips at once
+
+- **What happened:** 6 trips started together, and some requests got a 503 ("Service Unavailable").
+- **Why:** this new AWS account can run only 10 Lambda functions at the same moment. One trip can use several at once, because weather for different points is fetched in parallel.
+- **What we did:** the page now tries up to 4 times to start a trip when AWS is busy. Step Functions was already retrying its own steps.
+- **New term, concurrency:** how many copies of your functions run at the same moment.
+- **Interview question:** *What happens if many people use the app together?* It slows down and retries first. To serve more people we would ask AWS for a higher Lambda limit.
