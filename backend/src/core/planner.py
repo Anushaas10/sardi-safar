@@ -74,6 +74,9 @@ def weather_by_hour(forecast):
     return {hour: {name: hourly[name][i] for name in names} for i, hour in enumerate(hourly["time"])}
 
 
+LABEL_ORDER = ["Safe", "Careful", "Avoid"]  # safest first
+
+
 def label_for(levels):
     """Turn risk levels into one word.
 
@@ -121,13 +124,18 @@ def score_option(depart, points, elevations, hours, duration_h):
 
 
 def best_option(options):
-    """Pick the winner: the lowest score, and the earliest departure on a tie.
+    """Pick the winner: the safest label, then the lowest score, then the earliest.
 
     In: a list of scored options.
     Out: the best one, or None if the list is empty.
-    Why: this is the app's main answer.
+    Why: this is the app's main answer. By score alone, 20 km of dense fog (200)
+         would beat 80 km of moderate fog (240), so the label is compared first.
     """
-    return min(options, key=lambda option: (option["score"], option["depart"]), default=None)
+    return min(
+        options,
+        key=lambda option: (LABEL_ORDER.index(option["label"]), option["score"], option["depart"]),
+        default=None,
+    )
 
 
 def build_grid(options):

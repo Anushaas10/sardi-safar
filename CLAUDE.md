@@ -236,7 +236,8 @@ otherwise "Safe".
 With `avoid_night`, drop any option whose driving window overlaps 22:00 to 05:00.
 Drop options whose arrival is beyond the forecast range.
 
-**Best option:** lowest score; tie → earliest departure.
+**Best option:** safest label first (Safe, Careful, Avoid), then lowest score;
+tie → earliest departure. (Changed with Anushaa's OK on 19 Dec 2026.)
 
 **Checklist rules:** min temperature on route < 5 °C → warm layers; < 0 °C → warm
 layers + "check for ice"; any snow level ≥ 2 → "snow chains or a 4x4 for the

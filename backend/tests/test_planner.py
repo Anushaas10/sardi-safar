@@ -178,3 +178,11 @@ def test_checklist_uses_the_best_trip():
 def test_points_and_forecasts_must_match():
     with pytest.raises(ValueError):
         plan([forecast()])
+
+
+def test_careful_beats_avoid_even_with_a_higher_score():
+    short_dense_fog = {"depart": 8, "label": "Avoid", "score": 200}
+    long_moderate_fog = {"depart": 10, "label": "Careful", "score": 240}
+    milder_avoid = {"depart": 12, "label": "Avoid", "score": 220}
+    assert best_option([short_dense_fog, long_moderate_fog]) is long_moderate_fog
+    assert best_option([milder_avoid, short_dense_fog]) is short_dense_fog

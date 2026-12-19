@@ -98,7 +98,8 @@ Meteorological Department (IMD).
 | 1, low | 500 to 999 m | Dry and 0 °C or below, above 1,500 m |
 
 A departure time is **Avoid** if any point is high, **Careful** if any point is medium, and **Safe**
-otherwise. The time with the lowest total risk along the road is suggested.
+otherwise. The app suggests the safest label first, and then the time with the lowest total risk, so a
+**Careful** time always beats an **Avoid** one.
 
 ## Tested on real past days
 

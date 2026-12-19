@@ -579,3 +579,10 @@ Claude Code collected the 49 rows and checked them against the source text befor
 - **README:** real screenshots, a one-minute way to try the app, and what fought back.
 
 **Interview question:** *Tell me about a problem you found by testing.* The app called 10 AM the "Best time" on a day when every time was dangerous. The rules were right but the words were not, and in a safety app the words matter as much.
+
+### A change to how the best time is chosen
+
+- **Before:** the lowest score won. 20 km of dense fog scores 200 and 80 km of moderate fog scores 240, so the app could pick an "Avoid" time over a "Careful" one.
+- **Now:** the safest label wins first, then the lowest score, then the earliest time.
+- **Backtest:** not affected, because it tests the fog and snow levels and not how a time is chosen.
+- **Interview question:** *Why compare labels before scores?* A short dangerous stretch is worse than a longer mild one, and adding up numbers can hide that.
