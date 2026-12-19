@@ -529,3 +529,42 @@ Claude Code collected the 49 rows and checked them against the source text befor
 - **What we did:** the page now tries up to 4 times to start a trip when AWS is busy. Step Functions was already retrying its own steps.
 - **New term, concurrency:** how many copies of your functions run at the same moment.
 - **Interview question:** *What happens if many people use the app together?* It slows down and retries first. To serve more people we would ask AWS for a higher Lambda limit.
+
+---
+
+## Step 14: README and architecture (Sat 19 Dec 2026)
+
+**What was built**
+- A full README: the problem, how the app works, the AWS services, test results, limits and setup steps.
+- `docs/architecture.md`: two diagrams, one trip step by step, and the reason for each design choice.
+- `LICENSE`: the MIT License, which lets others reuse the code if they keep our notice.
+
+**New terms**
+- **Mermaid:** a way to write a diagram as text. GitHub draws it as a picture.
+- **Open-source license:** tells people what they may do with our code.
+
+**Interview questions**
+1. *Why does the README say Bedrock is not working?* Because it is not. The page also tells visitors that no AI wrote the summary.
+2. *Where does the accident figure come from?* From a news report on the road ministry's 2025 report. We say so, because we could not open the ministry's own document.
+
+---
+
+## Day 3 recap (Sat 19 Dec 2026)
+
+**The app in 5 lines**
+1. The page sends a trip to API Gateway, and a Lambda function starts a Step Functions run.
+2. The run gets the route from Amazon Location and keeps a point every 20 km.
+3. It gets the hourly weather from Open-Meteo and stores it in DynamoDB.
+4. Plain Python rules score every departure time and choose the one with the lowest risk.
+5. The page shows the answer in English or Hindi, and Amazon Polly can read the Hindi aloud.
+
+**What each folder holds**
+- `backend/`: the rules, the Lambda functions, the workflow and the tests.
+- `frontend/`: the web page. `backtest/`: the past days and their sources. `docs/`: notes and architecture.
+
+**5 likely questions**
+1. *Why Step Functions?* Steps retry alone, weather is fetched in parallel, and I can see every run.
+2. *Why DynamoDB for forecasts?* Step Functions passes at most 256 KB between steps, and forecasts can be bigger.
+3. *How do you know it works?* It warned on 38 of 40 reported fog or snow days, but also on 2 of 9 clear ones. The sample is small.
+4. *What breaks if 100 people use it?* This new account runs 10 Lambda functions at once. The app retries, and we asked AWS for more.
+5. *Where is the AI?* Claude Code helped us build it. The app itself uses rules, because a safety answer should be easy to check.
