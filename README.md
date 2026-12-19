@@ -9,6 +9,14 @@ Built by **Rajai Coders** for the WeMakeDevs × AWS **Winter Hacks** hackathon, 
 > ⚠️ Sardi Safar gives a *risk estimate from weather forecasts*. It is **not** live road status.
 > Always check police, NHAI and IMD advisories before you travel.
 
+![Delhi to Manali on 30 December 2025: leaving at 10 AM is Safe, leaving at 6 or 8 AM is Avoid](docs/images/answer.jpg)
+
+## Try it in one minute
+
+1. Open the [live page](https://main.d2j6kr5crptzrl.amplifyapp.com) and choose **A past day**.
+2. Keep Delhi to Manali, set the date to **30 December 2025**, and press the yellow button.
+3. Compare 6 AM with 10 AM, then press **Listen in Hindi**.
+
 ## The problem
 
 Fog and mist were linked to **37,513 road accidents and 17,015 deaths** in India in 2025, according to a
@@ -34,6 +42,10 @@ You also get:
 - the riskiest stretches, and a checklist for the trip
 - everything in English and Hindi, and a button that **reads the Hindi summary aloud**
 - **Replay**, to see what the app would have advised on a past day
+
+| Risk on the map and along the road | Hindi, on a phone |
+| --- | --- |
+| <img src="docs/images/map.jpg" alt="Jammu to Srinagar on 23 January 2026, with the road coloured from green to red" width="560"> | <img src="docs/images/hindi-phone.jpg" alt="The same Delhi to Manali answer in Hindi on a phone" width="230"> |
 
 **Our rule: the code decides, the summary explains, the person chooses.**
 
@@ -101,6 +113,19 @@ The days and the scoring were fixed before the first run, and the rules were not
 **Please read these with the limits in mind:** the past forecasts were made close to the day, only 2
 reports are snow, and all 9 clear days are in Delhi. The rows were collected with Claude Code and checked
 by hand against their sources. Each row and its source is in [backtest/events.csv](backtest/events.csv).
+
+## What fought back
+
+- **The wrong Kasol.** The location search first matched a village in another district, and gave no warning. We
+  now search near Kullu, and we read every matched name before using it.
+- **Weather history that was not real.** Older visibility data for Delhi and Amritsar showed the same 24 km for
+  every hour. Testing on it would have meant nothing, so we used only winters with real values.
+- **Too much data for one message.** Step Functions passes at most 256 KB between steps, and weather for a long
+  route can be bigger. We store it in DynamoDB and pass only small facts along.
+- **Ten functions at once.** Planning six trips together hit our account's Lambda limit. The page and the
+  workflow now wait and try again.
+- **"Best time: Avoid".** On very bad days the app still said "Best time to leave". Now the sign turns red and
+  says that every time we checked is risky.
 
 ## Limits
 

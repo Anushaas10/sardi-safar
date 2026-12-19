@@ -53,3 +53,14 @@ def test_hindi_time_of_day(hour, text):
 def test_every_preset_city_has_a_hindi_name():
     cities = json.loads((Path(fallback.__file__).parent / "cities.json").read_text(encoding="utf-8"))
     assert {city["name"] for city in cities} <= set(fallback.HINDI_CITIES)
+
+
+def test_page_and_summary_know_the_same_hindi_places():
+    page = (Path(__file__).parents[2] / "frontend/strings.js").read_text(encoding="utf-8")
+    assert [name for name, hindi in fallback.HINDI_CITIES.items() if f'"{name}": "{hindi}"' not in page] == []
+
+
+def test_a_risky_time_is_never_called_the_best_time():
+    summary = fallback_summary(facts("Avoid", high_km=20))
+    assert summary["en"].startswith("Least risky time to leave Delhi") and "Best time" not in summary["en"]
+    assert "सबसे कम जोखिम वाला समय" in summary["hi"] and "सबसे अच्छा" not in summary["hi"]

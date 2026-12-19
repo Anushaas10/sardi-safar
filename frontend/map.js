@@ -119,7 +119,8 @@ async function showMap(result) {
     });
     routeMap = map;
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
-    map.once("load", () => drawRoute(map, result));
+    // "style.load" comes before the background pictures, so the road shows first.
+    map.once("style.load", () => drawRoute(map, result));
   } catch (error) {
     console.warn("The map is not available:", error.message);
     section.hidden = true;

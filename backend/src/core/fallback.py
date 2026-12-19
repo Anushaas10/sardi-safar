@@ -24,6 +24,23 @@ HINDI_CITIES = {
     # Places along the road, not only the cities in the form.
     "New Delhi": "नई दिल्ली", "Ghaziabad": "ग़ाज़ियाबाद", "Sonipat": "सोनीपत", "Karnal": "करनाल",
     "Mohali": "मोहाली", "Mandi": "मंडी", "Kullu": "कुल्लू",
+    "Panchkula": "पंचकूला", "Panipat": "पानीपत", "Kurukshetra": "कुरुक्षेत्र", "Yamunanagar": "यमुनानगर",
+    "Gurugram": "गुरुग्राम", "Faridabad": "फ़रीदाबाद", "Jhajjar": "झज्जर", "Jind": "जींद",
+    "Kaithal": "कैथल", "Rewari": "रेवाड़ी", "Palwal": "पलवल", "Rupnagar": "रूपनगर",
+    "Fatehgarh Sahib": "फ़तेहगढ़ साहिब", "Sangrur": "संगरूर", "Moga": "मोगा", "Kapurthala": "कपूरथला",
+    "Hoshiarpur": "होशियारपुर", "Gurdaspur": "गुरदासपुर", "Tarn Taran": "तरनतारन", "Solan": "सोलन",
+    "Bilaspur": "बिलासपुर", "Una": "ऊना", "Hamirpur": "हमीरपुर", "Kangra": "कांगड़ा",
+    "Chamba": "चंबा", "Samba": "सांबा", "Kathua": "कठुआ", "Udhampur": "उधमपुर",
+    "Reasi": "रियासी", "Ramban": "रामबन", "Kulgam": "कुलगाम", "Anantnag": "अनंतनाग",
+    "Pulwama": "पुलवामा", "Budgam": "बडगाम", "Baramulla": "बारामूला", "Shamli": "शामली",
+    "Baghpat": "बागपत", "Muzaffarnagar": "मुज़फ़्फ़रनगर", "Saharanpur": "सहारनपुर", "Bijnor": "बिजनौर",
+    "Hapur": "हापुड़", "Amroha": "अमरोहा", "Rampur": "रामपुर", "Bulandshahr": "बुलंदशहर",
+    "Aligarh": "अलीगढ़", "Mathura": "मथुरा", "Firozabad": "फ़िरोज़ाबाद", "Etawah": "इटावा",
+    "Kannauj": "कन्नौज", "Unnao": "उन्नाव", "Sitapur": "सीतापुर", "Shahjahanpur": "शाहजहाँपुर",
+    "Hardoi": "हरदोई", "Barabanki": "बाराबंकी", "Ayodhya": "अयोध्या", "Basti": "बस्ती",
+    "Sultanpur": "सुल्तानपुर", "Jaunpur": "जौनपुर", "Fatehpur": "फ़तेहपुर", "Ghazipur": "ग़ाज़ीपुर",
+    "Rudraprayag": "रुद्रप्रयाग", "Chamoli": "चमोली", "Pauri Garhwal": "पौड़ी गढ़वाल", "Tehri Garhwal": "टिहरी गढ़वाल",
+    "Udham Singh Nagar": "ऊधम सिंह नगर", "Alwar": "अलवर",
 }
 HINDI_DAYS = ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"]
 HINDI_MONTHS = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई",
@@ -71,7 +88,9 @@ def english_summary(facts):
                 "Try other dates, or allow night driving for a long trip.")
 
     leave = datetime.fromisoformat(best["depart"])
-    lines = [f"Best time to leave {trip['origin']} for {trip['destination']}: "
+    # When every choice is risky, "best time" would sound like a recommendation.
+    opening = "Least risky time" if best["label"] == "Avoid" else "Best time"
+    lines = [f"{opening} to leave {trip['origin']} for {trip['destination']}: "
              f"{english_day(leave)}, {format_hours(leave.hour, leave.hour)}."]
     if best["label"] == "Safe":
         lines.append("The forecast shows no major fog or snow risk on the road for this time.")
@@ -104,7 +123,8 @@ def hindi_summary(facts):
     leave = datetime.fromisoformat(best["depart"])
     origin = HINDI_CITIES.get(trip["origin"], trip["origin"])
     destination = HINDI_CITIES.get(trip["destination"], trip["destination"])
-    lines = [f"{origin} से {destination} के लिए निकलने का सबसे अच्छा समय: "
+    opening = "सबसे कम जोखिम वाला" if best["label"] == "Avoid" else "सबसे अच्छा"
+    lines = [f"{origin} से {destination} के लिए निकलने का {opening} समय: "
              f"{hindi_day(leave)}, {hindi_hour(leave.hour)}।"]
     if best["label"] == "Safe":
         lines.append("पूर्वानुमान के अनुसार इस समय रास्ते पर कोहरे या बर्फ़ का कोई बड़ा जोखिम नहीं है।")

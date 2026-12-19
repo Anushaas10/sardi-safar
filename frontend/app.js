@@ -171,7 +171,11 @@ function showResult(result) {
   $("details").hidden = !best;
   $("summary").textContent = summary[lang];
   $("summary-source").textContent = words().source[summary.source];
-  $("answer-title").textContent = best ? words().bestTime : words().noTimeTitle;
+  // When even the best choice is "Avoid", the sign turns red and says so.
+  const allRisky = Boolean(best) && best.label === "Avoid";
+  $("answer").classList.toggle("risky", allRisky);
+  const title = allRisky ? words().leastRisky : words().bestTime;
+  $("answer-title").textContent = best ? title : words().noTimeTitle;
   $("answer-time").textContent = best ? hourText(Number(best.depart.slice(11, 13))) : "";
   $("answer-day").textContent = best ? dayText(best.depart.slice(0, 10)) : "";
   $("answer-label").replaceChildren(...(best ? [make("span", words().labels[best.label], "tag " + best.label)] : []));
@@ -246,7 +250,7 @@ function showGrid(grid, best) {
       box.append(make("b", hourText(slot.hour)), make("span", words().labels[slot.label], "word"));
       if (best.depart.startsWith(`${day.date}T${String(slot.hour).padStart(2, "0")}`)) {
         box.classList.add("best");
-        box.append(make("em", words().bestMark));
+        box.append(make("em", best.label === "Avoid" ? words().leastMark : words().bestMark));
       }
       list.append(box);
     }
@@ -370,6 +374,7 @@ async function onSubmit(event) {
   lastTripId = null;
   resetVoice();
   showWaiting(true);
+  loadMapLibrary().catch(() => {}); // get the map ready while the trip is planned
   try {
     const tripId = await startTrip({
       origin: $("origin").value,

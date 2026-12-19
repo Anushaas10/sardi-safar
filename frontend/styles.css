@@ -113,6 +113,7 @@ select, input[type="date"] {
   padding: 1.5rem 1.25rem; display: flex; flex-direction: column; justify-content: center; text-align: center; color: #fff; background: var(--sign);
   border-radius: 1rem; box-shadow: inset 0 0 0 5px var(--sign), inset 0 0 0 8px #fff;
 }
+.sign.risky { background: var(--avoid-ink); box-shadow: inset 0 0 0 5px var(--avoid-ink), inset 0 0 0 8px #fff; }
 .sign h2 { margin: .25rem 0 0; font-size: 1.25rem; font-weight: 600; }
 .sign p { margin: 0; }
 .sign-time { font-size: clamp(3.25rem, 17vw, 5.25rem); font-weight: 800; line-height: 1.1; }

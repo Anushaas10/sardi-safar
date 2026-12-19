@@ -568,3 +568,14 @@ Claude Code collected the 49 rows and checked them against the source text befor
 3. *How do you know it works?* It warned on 38 of 40 reported fog or snow days, but also on 2 of 9 clear ones. The sample is small.
 4. *What breaks if 100 people use it?* This new account runs 10 Lambda functions at once. The app retries, and we asked AWS for more.
 5. *Where is the AI?* Claude Code helped us build it. The app itself uses rules, because a safety answer should be easy to check.
+
+---
+
+## Step 13, part 2: Fixes after reviewing it like a judge (Sat 19 Dec 2026)
+
+- **Map:** the road now shows almost at once. Before, it waited for every background picture.
+- **Heading:** when every time is "Avoid", the sign turns red and says "Least risky", not "Best time".
+- **Hindi:** many more places along the road now have Hindi names, and a test checks that the page and the summary use the same list.
+- **README:** real screenshots, a one-minute way to try the app, and what fought back.
+
+**Interview question:** *Tell me about a problem you found by testing.* The app called 10 AM the "Best time" on a day when every time was dangerous. The rules were right but the words were not, and in a safety app the words matter as much.
