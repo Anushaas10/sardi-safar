@@ -594,3 +594,13 @@ Claude Code collected the 49 rows and checked them against the source text befor
 - `docs/video-script.md` has what to say, what to show, and checklists for recording and uploading.
 - Judges count only what the video shows, so every AWS service we use is shown or named in it.
 - Bedrock: every Amazon model we tried, in four regions, was refused for this account. We finish with the fixed summary text, and the page says so.
+
+---
+
+## Step 15, part 2: The demo video (Sun 20 Dec 2026)
+
+- The voice was made first, sentence by sentence. Then each picture was timed to fit the sentence it belongs to.
+- The app, the workflow run and the tables in the video are all real. The AWS account number is covered.
+- **Generative voice:** a newer kind of Polly voice that sounds more like a person talking. It is not offered in Mumbai, so the video's voice was made in us-east-1. The app itself still uses the neural voice in Mumbai.
+
+**Interview question:** *Why was one service used in another region?* Not every AWS region has every feature. Making the video's voice is a one-time job, so the longer distance does not matter.

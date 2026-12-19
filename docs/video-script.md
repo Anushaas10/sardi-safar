@@ -1,82 +1,82 @@
 # Video script
 
-Target: about 2 minutes 45 seconds. The limit is 3 minutes.
-**Say** is what you speak. **Show** is what is on the screen.
+Length: about 2 minutes 30 seconds. The limit is 3 minutes.
+**Say** is what the voice speaks. **Show** is what is on the screen.
 
-## 1. The family (0:00 to 0:25)
+The voice is made with Amazon Polly, so it is listed as an AI tool in the README and must be listed in the writeup.
+The AWS console part uses pictures of the real console pages, with the account number covered.
 
-**Show:** the top of the live page, on a phone or a narrow window.
+## 1. The family
 
-**Say:** Imagine a family in Delhi, packed for Manali. It is the thirtieth of December. Papa wants to leave at
-six, to beat the traffic. But for six, the forecast shows dense fog on the road out of Delhi. In 2025, fog and mist were
-linked to over seventeen thousand road deaths in India, according to a news report on the road ministry's data.
+**Show:** a car drives from Delhi towards Manali. Fog closes in. Then the number of deaths, with its source.
 
-## 2. The question (0:25 to 0:40)
+**Say:** Picture this. A family in Delhi. The car's packed for Manali, and Papa wants to leave at six, to beat the traffic.
 
-**Show:** the form. Choose "A past day", Delhi to Manali, 30 December 2025, 2 days.
+**Say:** But at six, the forecast for the road out of Delhi is dense fog.
 
-**Say:** A weather app can say it is foggy. It cannot say if the fog will still be there when you arrive. So we
-built Sardi Safar. Let's replay that real day.
+**Say:** And fog kills. In 2025, fog and mist were linked to more than seventeen thousand road deaths in India. That's from a news report on the road ministry's data.
 
-## 3. The answer (0:40 to 1:15)
+## 2. The app
 
-**Show:** press the yellow button. Then the green sign, the grid, and the map.
+**Show:** the live page. Replay Delhi to Manali on 30 December 2025, then the times, the map, the riskiest stretch and the Hindi voice.
 
-**Say:** It checks the forecast every twenty kilometres, for the hour the family would reach each point. Six AM:
-avoid. Eight AM: avoid. Ten AM: safe. Same road, same day, just four hours later. Here is the route, the
-riskiest stretch, and a checklist. And for Papa, it speaks Hindi.
+**Say:** Now, a weather app can tell you it's foggy in Delhi. But will it still be foggy when you're two hours up the road? It can't tell you that.
 
-**Show:** press "Listen in Hindi". Let it play for 4 seconds.
+**Say:** So we built Sardi Safar. Let's replay that exact day.
 
-## 4. A dangerous day (1:15 to 1:30)
+**Say:** It checks the weather every twenty kilometres, for the hour the family would actually get there.
 
-**Show:** the result for Jammu to Srinagar, 23 January 2026, 1 day.
+**Say:** Six AM? Avoid. Eight? Still avoid. But ten AM, safe. Same road, same day. They just leave four hours later.
 
-**Say:** Some days, no time is good. This is a snow day on the road to Srinagar. The sign turns red, and the app
-says so honestly.
+**Say:** You also get the route on a map, the riskiest stretch, and a checklist before you leave.
 
-## 5. AWS at work (1:30 to 2:10)
+**Say:** And for Papa? It talks. In Hindi.
 
-**Show:** the Step Functions console. Open the newest run, then the graph. Click FetchForecasts. Then show the
-DynamoDB tables for 3 seconds.
+## 3. A dangerous day
 
-**Say:** The page calls Amazon API Gateway, and every trip becomes one AWS Step Functions run. Amazon Location gives the route. The weather is fetched in
-parallel by Lambda, and stored in DynamoDB, because long forecasts can be too big to pass between steps. Plain
-Python rules score every departure. Amazon Polly is the voice, and Amplify hosts the page. If a step fails, it
-tries again. All of the backend is one AWS SAM file, so one command deploys it.
+**Show:** Jammu to Srinagar on 23 January 2026. The sign is red.
 
-## 6. Does it work? (2:10 to 2:30)
+**Say:** Some days, there's just no good time to go. This was a snow day on the road to Srinagar. The sign turns red, and it tells you straight.
 
-**Show:** the "Tested on real past days" box. Open the list of sources.
+## 4. AWS: the start of a trip
 
-**Say:** We tested it on forty real reports of dense fog or heavy snow. It gave a warning for thirty-eight. On nine
-clearer days, it warned on two. It is a small test, and every source is on the page.
+**Show:** the AWS services light up one by one.
 
-## 7. The close (2:30 to 2:45)
+**Say:** So what's running underneath? The page sits on AWS Amplify. It calls API Gateway, and that starts a Step Functions run. One run for every trip.
 
-**Show:** back to the green sign.
+## 5. AWS: a real run
 
-**Say:** No AI decides your safety here. The code decides, the summary explains, and the person chooses. The
-family leaves at ten. Sardi Safar, by Rajai Coders.
+**Show:** the Step Functions run in the AWS console, then the DynamoDB tables.
+
+**Say:** Here's a real one. A long trip, done in about eight seconds. Amazon Location finds the route. Then Lambda functions fetch the weather, up to five at a time.
+
+**Say:** And if a fetch fails, it tries again.
+
+**Say:** Every forecast is stored in DynamoDB, because on a long route, that's too much data to pass from step to step.
+
+**Say:** The scoring is plain Python. Amazon Polly is the Hindi voice. And the whole backend is one AWS SAM file, so one command deploys it.
+
+## 6. Does it work?
+
+**Show:** the "Tested on real past days" box and its list of sources.
+
+**Say:** But does it actually work? We tested it on forty real reports of dense fog or heavy snow. It gave a warning for thirty-eight.
+
+**Say:** Then we tried nine clearer days, and it warned on two. It's a small test, so we put every source on the page.
+
+## 7. The close
+
+**Show:** the three lines, the team name and the link.
+
+**Say:** There's no AI guessing here. The code decides. The summary explains. And the person chooses.
+
+**Say:** So, the family leaves at ten. Sardi Safar, by Rajai Coders. Drive safe.
 
 ---
 
-## Before you record
-
-- Open the live page once and check that the map appears.
-- Plan both trips once before recording. The weather is then saved, so the answers come faster.
-- Open the Step Functions and DynamoDB pages in the Mumbai region, and wait until they have loaded.
-- **Hide your AWS account number.** It is in the top right corner of the AWS console. Crop it or blur it.
-- Close other tabs, and turn off notifications on the laptop and phone.
-
-## While you record
-
-- Record each part on its own and join them afterwards. A mistake then costs 20 seconds, not 3 minutes.
-- Speak slowly. If you run long, cut part 4 first.
-- Make sure the Hindi voice can be heard in the recording.
-
 ## Before you upload
 
-- Check that the length is under 3 minutes.
-- Add captions. YouTube can make them, but read through them and fix mistakes.
-- Upload it to YouTube as Public or Unlisted, then open the link in a private window to test it.
+- Watch the whole video once with sound. Listen for wrong words, and check that the background sound is quiet.
+- Check that the length is under 3 minutes and that the AWS account number is never visible.
+- Upload it to YouTube as Public or Unlisted. Add the `.srt` file under Subtitles.
+- Open the link in a private window to test it, then put it in the submission.
