@@ -2,127 +2,337 @@
   {
     "id": "delhi",
     "name": "Delhi",
+    "area": "plains",
     "lat": 28.63412,
     "lon": 77.21688
   },
   {
     "id": "chandigarh",
     "name": "Chandigarh",
+    "area": "plains",
     "lat": 30.70354,
     "lon": 76.78966
   },
   {
     "id": "ambala",
     "name": "Ambala",
+    "area": "plains",
     "lat": 30.36422,
     "lon": 76.80819
   },
   {
     "id": "ludhiana",
     "name": "Ludhiana",
+    "area": "plains",
     "lat": 30.90724,
     "lon": 75.84915
   },
   {
     "id": "jalandhar",
     "name": "Jalandhar",
+    "area": "plains",
     "lat": 31.33083,
     "lon": 75.59014
   },
   {
     "id": "amritsar",
     "name": "Amritsar",
+    "area": "plains",
     "lat": 31.6334,
     "lon": 74.87502
   },
   {
     "id": "jammu",
     "name": "Jammu",
+    "area": "plains",
     "lat": 32.70267,
     "lon": 74.87843
   },
   {
     "id": "lucknow",
     "name": "Lucknow",
+    "area": "plains",
     "lat": 26.85471,
     "lon": 80.92135
   },
   {
     "id": "agra",
     "name": "Agra",
+    "area": "plains",
     "lat": 27.19223,
     "lon": 78.00005
   },
   {
     "id": "jaipur",
     "name": "Jaipur",
+    "area": "plains",
     "lat": 26.92591,
     "lon": 75.80677
   },
   {
     "id": "dehradun",
     "name": "Dehradun",
+    "area": "plains",
     "lat": 30.3097,
     "lon": 78.0489
   },
   {
     "id": "haridwar",
     "name": "Haridwar",
+    "area": "plains",
     "lat": 29.9222,
     "lon": 78.1231
   },
   {
     "id": "mussoorie",
     "name": "Mussoorie",
+    "area": "hills",
     "lat": 30.45547,
     "lon": 78.0739
   },
   {
     "id": "nainital",
     "name": "Nainital",
+    "area": "hills",
     "lat": 29.39368,
     "lon": 79.45178
   },
   {
     "id": "shimla",
     "name": "Shimla",
+    "area": "hills",
     "lat": 31.10321,
     "lon": 77.15844
   },
   {
     "id": "kufri",
     "name": "Kufri",
+    "area": "hills",
     "lat": 31.09927,
     "lon": 77.26386
   },
   {
     "id": "manali",
     "name": "Manali",
+    "area": "hills",
     "lat": 32.23982,
     "lon": 77.18852
   },
   {
     "id": "solang-valley",
     "name": "Solang Valley",
+    "area": "hills",
     "lat": 32.31413,
     "lon": 77.1659
   },
   {
     "id": "dharamshala",
     "name": "Dharamshala",
+    "area": "hills",
     "lat": 32.21662,
     "lon": 76.32096
   },
   {
     "id": "srinagar",
     "name": "Srinagar",
+    "area": "hills",
     "lat": 34.08442,
     "lon": 74.7991
   },
   {
     "id": "gulmarg",
     "name": "Gulmarg",
+    "area": "hills",
     "lat": 34.05146,
     "lon": 74.38243
+  },
+  {
+    "id": "patiala",
+    "name": "Patiala",
+    "area": "plains",
+    "lat": 30.34702,
+    "lon": 76.39419
+  },
+  {
+    "id": "bathinda",
+    "name": "Bathinda",
+    "area": "plains",
+    "lat": 30.21143,
+    "lon": 74.94523
+  },
+  {
+    "id": "pathankot",
+    "name": "Pathankot",
+    "area": "plains",
+    "lat": 32.27066,
+    "lon": 75.64938
+  },
+  {
+    "id": "karnal",
+    "name": "Karnal",
+    "area": "plains",
+    "lat": 29.68592,
+    "lon": 76.98919
+  },
+  {
+    "id": "hisar",
+    "name": "Hisar",
+    "area": "plains",
+    "lat": 29.13888,
+    "lon": 75.73597
+  },
+  {
+    "id": "rohtak",
+    "name": "Rohtak",
+    "area": "plains",
+    "lat": 28.89756,
+    "lon": 76.57444
+  },
+  {
+    "id": "meerut",
+    "name": "Meerut",
+    "area": "plains",
+    "lat": 28.99863,
+    "lon": 77.70456
+  },
+  {
+    "id": "moradabad",
+    "name": "Moradabad",
+    "area": "plains",
+    "lat": 28.8396,
+    "lon": 78.7599
+  },
+  {
+    "id": "bareilly",
+    "name": "Bareilly",
+    "area": "plains",
+    "lat": 28.35442,
+    "lon": 79.41629
+  },
+  {
+    "id": "kanpur",
+    "name": "Kanpur",
+    "area": "plains",
+    "lat": 26.43565,
+    "lon": 80.32988
+  },
+  {
+    "id": "prayagraj",
+    "name": "Prayagraj",
+    "area": "plains",
+    "lat": 25.43609,
+    "lon": 81.84715
+  },
+  {
+    "id": "varanasi",
+    "name": "Varanasi",
+    "area": "plains",
+    "lat": 25.33286,
+    "lon": 82.99658
+  },
+  {
+    "id": "gorakhpur",
+    "name": "Gorakhpur",
+    "area": "plains",
+    "lat": 26.75433,
+    "lon": 83.37553
+  },
+  {
+    "id": "patna",
+    "name": "Patna",
+    "area": "plains",
+    "lat": 25.60128,
+    "lon": 85.13754
+  },
+  {
+    "id": "rishikesh",
+    "name": "Rishikesh",
+    "area": "plains",
+    "lat": 30.08641,
+    "lon": 78.26667
+  },
+  {
+    "id": "haldwani",
+    "name": "Haldwani",
+    "area": "plains",
+    "lat": 29.21422,
+    "lon": 79.52823
+  },
+  {
+    "id": "almora",
+    "name": "Almora",
+    "area": "hills",
+    "lat": 29.60448,
+    "lon": 79.66263
+  },
+  {
+    "id": "joshimath",
+    "name": "Joshimath",
+    "area": "hills",
+    "lat": 30.55373,
+    "lon": 79.5636
+  },
+  {
+    "id": "auli",
+    "name": "Auli",
+    "area": "hills",
+    "lat": 30.53852,
+    "lon": 79.56582
+  },
+  {
+    "id": "kasauli",
+    "name": "Kasauli",
+    "area": "hills",
+    "lat": 30.90013,
+    "lon": 76.96361
+  },
+  {
+    "id": "narkanda",
+    "name": "Narkanda",
+    "area": "hills",
+    "lat": 31.25595,
+    "lon": 77.45938
+  },
+  {
+    "id": "mandi",
+    "name": "Mandi",
+    "area": "hills",
+    "lat": 31.70922,
+    "lon": 76.93197
+  },
+  {
+    "id": "kullu",
+    "name": "Kullu",
+    "area": "hills",
+    "lat": 31.95847,
+    "lon": 77.10924
+  },
+  {
+    "id": "kasol",
+    "name": "Kasol",
+    "area": "hills",
+    "lat": 32.01023,
+    "lon": 77.31426
+  },
+  {
+    "id": "dalhousie",
+    "name": "Dalhousie",
+    "area": "hills",
+    "lat": 32.54199,
+    "lon": 75.96542
+  },
+  {
+    "id": "katra",
+    "name": "Katra",
+    "area": "hills",
+    "lat": 32.99001,
+    "lon": 74.92741
+  },
+  {
+    "id": "pahalgam",
+    "name": "Pahalgam",
+    "area": "hills",
+    "lat": 34.01594,
+    "lon": 75.31811
   }
 ]

@@ -495,3 +495,29 @@ Claude Code collected the 49 rows and checked them against the source text befor
 1. *Why does the page send only the trip id, and not the text?*: If anyone could send text, strangers could use our Polly account for free. We only read summaries we saved ourselves.
 2. *What if Polly fails?*: The visitor sees a short message and can still read the summary. The technical reason goes to the logs.
 3. *Why show a player after loading?*: Some phones block sound that starts by itself, so there must be a play button.
+
+---
+
+## Step 13, part 1: More cities and a safer API (Sat 19 Dec 2026)
+
+**What was built**
+- 27 more cities, so the form now has 48. They are grouped into Plains and Hills.
+- Browsers now let only our own page use the API.
+
+**New terms**
+- **Geocoding:** turning a place name into map coordinates. Amazon Location does this for us.
+- **CORS:** the rule that tells browsers which websites may call an API. It does not stop scripts, so we also limit the number of requests.
+
+**Files touched**
+- `spikes/make_cities.py`: the list of cities, and which ones are in the hills.
+- `backend/src/core/cities.json` and `frontend/cities.json`: the saved locations.
+- `frontend/app.js` and `frontend/strings.js`: the grouped menu and the Hindi names.
+- `backend/src/core/fallback.py`: Hindi names for the summary.
+- `backend/template.yaml`: the websites allowed by CORS.
+
+**What fought back**
+- "Kasol" first matched a village in Bilaspur district, not the one near Kullu. We now search for it close to Kullu. A wrong match would have given the weather for the wrong valley.
+
+**Interview questions**
+1. *How do you know the city locations are right?*: They come from Amazon Location. We read every matched name, which is how we found the wrong Kasol, and tested a driving route from Delhi to each new city.
+2. *Does CORS make the API private?*: No. Only browsers follow it. A script can still call the API, so we use request limits as well.

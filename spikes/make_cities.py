@@ -39,10 +39,45 @@ CITIES = {
     "Dharamshala": "Himachal Pradesh",
     "Srinagar": "Jammu and Kashmir",
     "Gulmarg": "Jammu and Kashmir",
+    # Added on Saturday: more of the fog belt, and more hill towns.
+    "Patiala": "Punjab",
+    "Bathinda": "Punjab",
+    "Pathankot": "Punjab",
+    "Karnal": "Haryana",
+    "Hisar": "Haryana",
+    "Rohtak": "Haryana",
+    "Meerut": "Uttar Pradesh",
+    "Moradabad": "Uttar Pradesh",
+    "Bareilly": "Uttar Pradesh",
+    "Kanpur": "Uttar Pradesh",
+    "Prayagraj": "Uttar Pradesh",
+    "Varanasi": "Uttar Pradesh",
+    "Gorakhpur": "Uttar Pradesh",
+    "Patna": "Bihar",
+    "Rishikesh": "Uttarakhand",
+    "Haldwani": "Uttarakhand",
+    "Almora": "Uttarakhand",
+    "Joshimath": "Uttarakhand",
+    "Auli": "Uttarakhand",
+    "Kasauli": "Himachal Pradesh",
+    "Narkanda": "Himachal Pradesh",
+    "Mandi": "Himachal Pradesh",
+    "Kullu": "Himachal Pradesh",
+    "Kasol": "Himachal Pradesh",
+    "Dalhousie": "Himachal Pradesh",
+    "Katra": "Jammu and Kashmir",
+    "Pahalgam": "Jammu and Kashmir",
+}
+
+# The page lists these under "Hills", and every other city under "Plains".
+HILLS = {
+    "Mussoorie", "Nainital", "Shimla", "Kufri", "Manali", "Solang Valley", "Dharamshala",
+    "Srinagar", "Gulmarg", "Almora", "Joshimath", "Auli", "Kasauli", "Narkanda", "Mandi",
+    "Kullu", "Kasol", "Dalhousie", "Katra", "Pahalgam",
 }
 
 # Places AWS gets wrong without a hint: search close to this other city.
-SEARCH_NEAR = {"Solang Valley": "Manali"}
+SEARCH_NEAR = {"Solang Valley": "Manali", "Kasol": "Kullu"}
 
 client = boto3.client("geo-places", region_name=REGION, config=FAST_FAIL)
 
@@ -80,7 +115,13 @@ def look_up(name):
     if name.lower() not in label.lower():
         return {"name": name, "city": None, "label": label}
     lon, lat = best["Position"]
-    city = {"id": name.lower().replace(" ", "-"), "name": name, "lat": round(lat, 5), "lon": round(lon, 5)}
+    city = {
+        "id": name.lower().replace(" ", "-"),
+        "name": name,
+        "area": "hills" if name in HILLS else "plains",
+        "lat": round(lat, 5),
+        "lon": round(lon, 5),
+    }
     return {"name": name, "city": city, "label": label}
 
 

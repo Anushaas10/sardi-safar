@@ -15,6 +15,12 @@ HINDI_CITIES = {
     "Mussoorie": "मसूरी", "Nainital": "नैनीताल", "Shimla": "शिमला", "Kufri": "कुफरी",
     "Manali": "मनाली", "Solang Valley": "सोलंग घाटी", "Dharamshala": "धर्मशाला",
     "Srinagar": "श्रीनगर", "Gulmarg": "गुलमर्ग",
+    "Patiala": "पटियाला", "Bathinda": "बठिंडा", "Pathankot": "पठानकोट", "Hisar": "हिसार",
+    "Rohtak": "रोहतक", "Meerut": "मेरठ", "Moradabad": "मुरादाबाद", "Bareilly": "बरेली",
+    "Kanpur": "कानपुर", "Prayagraj": "प्रयागराज", "Varanasi": "वाराणसी", "Gorakhpur": "गोरखपुर",
+    "Patna": "पटना", "Rishikesh": "ऋषिकेश", "Haldwani": "हल्द्वानी", "Almora": "अल्मोड़ा",
+    "Joshimath": "जोशीमठ", "Auli": "औली", "Kasauli": "कसौली", "Narkanda": "नारकंडा",
+    "Kasol": "कसोल", "Dalhousie": "डलहौज़ी", "Katra": "कटरा", "Pahalgam": "पहलगाम",
     # Places along the road, not only the cities in the form.
     "New Delhi": "नई दिल्ली", "Ghaziabad": "ग़ाज़ियाबाद", "Sonipat": "सोनीपत", "Karnal": "करनाल",
     "Mohali": "मोहाली", "Mandi": "मंडी", "Kullu": "कुल्लू",

@@ -342,6 +342,9 @@ function setLanguage(newLang) {
   for (const option of document.querySelectorAll("#origin option, #destination option")) {
     option.textContent = placeText(option.dataset.name);
   }
+  for (const group of document.querySelectorAll("optgroup")) {
+    group.label = words()[group.dataset.area];
+  }
   showModeWords();
   showProof();
   if (lastResult) showResult(lastResult);
@@ -384,6 +387,21 @@ async function onSubmit(event) {
   }
 }
 
+// Make one part of a city menu: "plains" or "hills", in alphabetical order.
+function cityGroup(cities, area) {
+  const group = document.createElement("optgroup");
+  group.label = words()[area];
+  group.dataset.area = area; // kept so we can switch language later
+  const inArea = cities.filter((city) => city.area === area);
+  inArea.sort((a, b) => a.name.localeCompare(b.name));
+  group.append(...inArea.map((city) => {
+    const option = new Option(placeText(city.name), city.id);
+    option.dataset.name = city.name;
+    return option;
+  }));
+  return group;
+}
+
 // Fill the form with our cities and sensible first choices.
 async function setUp() {
   let saved = null;
@@ -402,11 +420,7 @@ async function setUp() {
   try {
     const cities = await (await fetch("cities.json")).json();
     for (const id of ["origin", "destination"]) {
-      $(id).replaceChildren(...cities.map((city) => {
-        const option = new Option(placeText(city.name), city.id);
-        option.dataset.name = city.name; // kept so we can switch language later
-        return option;
-      }));
+      $(id).replaceChildren(cityGroup(cities, "plains"), cityGroup(cities, "hills"));
     }
     $("origin").value = "delhi";
     $("destination").value = "manali";
