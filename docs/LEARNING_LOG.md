@@ -586,3 +586,11 @@ Claude Code collected the 49 rows and checked them against the source text befor
 - **Now:** the safest label wins first, then the lowest score, then the earliest time.
 - **Backtest:** not affected, because it tests the fog and snow levels and not how a time is chosen.
 - **Interview question:** *Why compare labels before scores?* A short dangerous stretch is worse than a longer mild one, and adding up numbers can hide that.
+
+---
+
+## Step 15, part 1: Video script (Sat 19 Dec 2026)
+
+- `docs/video-script.md` has what to say, what to show, and checklists for recording and uploading.
+- Judges count only what the video shows, so every AWS service we use is shown or named in it.
+- Bedrock: every Amazon model we tried, in four regions, was refused for this account. We finish with the fixed summary text, and the page says so.
