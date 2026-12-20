@@ -1,6 +1,6 @@
 # Video script
 
-Length: about 2 minutes 30 seconds. The limit is 3 minutes.
+Length: 2 minutes 54 seconds. The limit is 3 minutes.
 **Say** is what the voice speaks. **Show** is what is on the screen.
 
 The voice is made with Amazon Polly, so it is listed as an AI tool in the README and must be listed in the writeup.
@@ -32,19 +32,29 @@ The AWS console part uses pictures of the real console pages, with the account n
 
 **Say:** And for Papa? It talks. In Hindi.
 
-## 3. A dangerous day
+## 3. A coming trip, and the page in Hindi
+
+**Show:** the list of places, Delhi to Shimla on the live forecast, then the whole page in Hindi.
+
+**Say:** Planning your next trip? Pick from forty-eight places. Here's Delhi to Shimla, on the live forecast.
+
+**Say:** Monday at eight looks safe. But the next two mornings turn red.
+
+**Say:** And it's not just the voice. One tap, and the whole page is in Hindi.
+
+## 4. A dangerous day
 
 **Show:** Jammu to Srinagar on 23 January 2026. The sign is red.
 
 **Say:** Some days, there's just no good time to go. This was a snow day on the road to Srinagar. The sign turns red, and it tells you straight.
 
-## 4. AWS: the start of a trip
+## 5. AWS: the start of a trip
 
 **Show:** the AWS services light up one by one.
 
 **Say:** So what's running underneath? The page sits on AWS Amplify. It calls API Gateway, and that starts a Step Functions run. One run for every trip.
 
-## 5. AWS: a real run
+## 6. AWS: a real run
 
 **Show:** the Step Functions run in the AWS console, then the DynamoDB tables.
 
@@ -56,7 +66,7 @@ The AWS console part uses pictures of the real console pages, with the account n
 
 **Say:** The scoring is plain Python. Amazon Polly is the Hindi voice. And the whole backend is one AWS SAM file, so one command deploys it.
 
-## 6. Does it work?
+## 7. Does it work?
 
 **Show:** the "Tested on real past days" box and its list of sources.
 
@@ -64,7 +74,7 @@ The AWS console part uses pictures of the real console pages, with the account n
 
 **Say:** Then we tried nine clearer days, and it warned on two. It's a small test, so we put every source on the page.
 
-## 7. The close
+## 8. The close
 
 **Show:** the three lines, the team name and the link.
 

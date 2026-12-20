@@ -1,61 +1,79 @@
 # Sardi Safar: find the safest time to leave, before the fog and snow find you
 
-**Team:** Rajai Coders (Anushaa Singh and Aditya)
-**Live app:** https://main.d2j6kr5crptzrl.amplifyapp.com
-**Code:** https://github.com/Anushaas10/sardi-safar
+**Rajai Coders** (Anushaa Singh and Aditya) · [Live app](https://main.d2j6kr5crptzrl.amplifyapp.com) · [Code](https://github.com/Anushaas10/sardi-safar)
 
-## The problem
+![Delhi to Manali on 30 December 2025: 10 AM is Safe, 6 AM and 8 AM are Avoid](images/answer.jpg)
 
-Every winter, families in north India drive to the hills through dense fog on the plains and fresh snow higher up.
-Fog and mist were linked to 17,015 road deaths in India in 2025, according to a
-[Dynamite News report](https://www.dynamitenews.com/national/india-road-accident-deaths-2025-21-deaths-every-hour)
-on the road ministry's data.
+## The question no weather app answers
 
-A weather app tells you it is foggy in Ambala now. It does not tell you if the fog will still be there when **you**
-reach Ambala, or if leaving four hours later would avoid it.
+A family in Delhi is packed for Manali. They want to leave at 6 AM, to beat the traffic. Should they?
+
+A weather app tells them it is foggy in Delhi now. It does not tell them if the fog will still be there when **they**
+reach Ambala, or if leaving four hours later would avoid it. That gap matters: fog and mist were linked to 17,015 road
+deaths in India in 2025, according to a
+[news report](https://www.dynamitenews.com/national/india-road-accident-deaths-2025-21-deaths-every-hour) on the road
+ministry's data.
 
 ## What we built
 
-Pick two of 48 places and up to 5 days. Sardi Safar checks the forecast every 20 km along the road, for the hour you
-would reach each point, and answers in one line.
+Sardi Safar answers in one line: **the best time to leave.** Pick two of 48 places and up to 5 days. It checks the
+forecast every 20 km along the road, **for the hour you would reach each point**, and compares every departure time.
 
-For Delhi to Manali on 30 December 2025, a real foggy day, it marks 6 AM and 8 AM as **Avoid** and 10 AM as **Safe**.
-Same road, same day, four hours later.
+On 30 December 2025, a real foggy day, it marks 6 AM and 8 AM as **Avoid** and 10 AM as **Safe**. Same road, same day,
+four hours later.
 
-You also get a comparison of every departure time, a map coloured by risk, the riskiest stretches and a checklist.
-The whole page works in English and Hindi, and it can read the answer aloud in Hindi.
+- It plans coming trips on live forecasts, and replays past days so anyone can check it against what happened.
+- It shows a map coloured by risk, the riskiest stretches and a checklist.
+- The whole page works in Hindi, and it can read the answer aloud, for the parent who would rather listen.
+- When every time is dangerous, the sign turns red and says so.
 
-Our rule is: **the code decides, the summary explains, the person chooses.** The risk comes from plain rules based on
-the visibility categories of the India Meteorological Department, not from an AI guess. It is an estimate from weather
-forecasts, not live road status, and the page says so.
+**Try it in 30 seconds:** open the app, choose "A past day", set 30 December 2025, and press the yellow button.
 
-## Where AWS fits
+## The code decides, the summary explains, the person chooses
 
-- **AWS Step Functions** runs each trip as a workflow. It fetches the weather in parallel and retries failed steps.
-- **AWS Lambda** runs our Python code, and **Amazon API Gateway** is the app's public address.
-- **Amazon Location Service** gives the driving route, the place names and the map.
-- **Amazon DynamoDB** stores trips and forecasts. Forecasts for a long route can be bigger than the 256 KB that
-  Step Functions passes between steps, so we store them and pass only small facts along.
-- **Amazon Polly** is the Hindi voice, and **AWS Amplify Hosting** serves the page.
-- **AWS SAM**, an AWS open-source tool, describes the whole backend in one file, so one command deploys it.
+This is a safety tool, so we did not let an AI guess the risk. Plain Python rules decide it, using the visibility
+categories of the India Meteorological Department, and every rule has a test. The app then gives its reasons and leaves
+the choice to the traveller. It is an estimate from weather forecasts, not live road status, and the page says so.
 
-## Does it work?
+## How AWS makes it work
 
-We tested the rules on 40 reports of dense fog or heavy snow. They gave a medium or high warning on 38, and a high
-warning on 23. On 9 days with no dense fog reported, they gave a warning on 2. It is a small test: only 2 reports are
-snow, and the past forecasts were made close to the day. Every row and its source is in the repo. The project also has
-198 automatic tests.
+Each trip is one **AWS Step Functions** run:
+
+1. **Amazon Location Service** finds the driving route, and we mark a point every 20 km.
+2. **AWS Lambda** functions fetch the weather for groups of points, up to five groups at a time.
+3. Each forecast is stored in **Amazon DynamoDB**. A long route can need more than the 256 KB that Step Functions passes
+   between steps, so only small facts travel through the workflow.
+4. The rules score every departure time, and the answer is saved for the page.
+
+If a step fails, it is tried again. A new trip usually takes 5 to 10 seconds. Around the workflow, **Amazon API Gateway**
+is the front door, **Amazon Polly** is the Hindi voice, and **AWS Amplify Hosting** serves the page. The backend is one
+file for **AWS SAM**, an AWS open-source tool, so one command deploys it. Nothing runs when nobody is using it.
+
+## Does it work? We checked
+
+| | Days | Any warning (medium or high) | High warning |
+| --- | --- | --- | --- |
+| Reports of dense fog or heavy snow | 40 | **38** | 23 |
+| Days with no dense fog reported | 9 | 2 | 1 |
+
+We fixed the days and the scoring before the first run, and did not change the rules afterwards. It is a small test: only
+2 of the reports are snow, and the past forecasts were made close to the day. Every row and its source is in the repo. The
+project also has 198 automatic tests.
 
 ## What fought back
 
-- **Amazon Bedrock.** We planned for it to write the summary, but AWS has not enabled it for our new account. So the
-  summary is a fixed text filled in with facts from our rules, and the page says that no AI wrote it.
-- **Weather history that was not real.** Some old visibility data showed the same 24 km for every hour. We used only
-  winters with real values.
-- **The wrong Kasol.** The location search first matched a village in another district. We now read every matched name
-  before using it.
-- **"Best time: Avoid".** On very bad days the app still said "Best time to leave". Now the sign turns red and says
-  that every time is risky.
+- **Amazon Bedrock.** We planned for it to write the summary, but AWS has not enabled it for our new account. The summary
+  is a fixed text filled in with facts from our rules, and the page says that no AI wrote it.
+- **Weather history that was not real.** Some old visibility data showed the same 24 km for every hour. Testing on it
+  would have meant nothing, so we used only winters with real values.
+- **The wrong Kasol.** The location search matched a village in another district, with no warning. We now read every
+  matched name before using it.
+- **"Best time: Avoid".** Our rules were right but our words were not. In a safety app, the words matter as much.
+
+## What comes next
+
+Add more snow days to the test, let Bedrock write the summary once it is enabled, and send an email the evening before a
+trip if the forecast has changed.
 
 ## AI tools we used
 
@@ -64,3 +82,20 @@ snow, and the past forecasts were made close to the day. Every row and its sourc
 - **Amazon Polly** is the computer voice in the demo video and the Hindi voice in the app.
 
 Weather data by [Open-Meteo.com](https://open-meteo.com/). Map drawn with MapLibre GL JS.
+
+---
+
+## Short version, if the form has a word limit
+
+Sardi Safar is a winter road-trip planner for north India. A weather app says it is foggy now. It does not say if the fog
+will still be there when you arrive. We check the forecast every 20 km along the road, for the hour you would reach each
+point, and answer in one line: the best time to leave. On 30 December 2025, a real foggy day, Delhi to Manali at 6 AM is
+"Avoid" and at 10 AM is "Safe".
+
+Each trip is one AWS Step Functions run. Amazon Location finds the route, Lambda fetches the weather in parallel, DynamoDB
+stores the forecasts, and plain Python rules score every departure. API Gateway, Amplify, Polly (the Hindi voice) and AWS
+SAM complete it. On 40 reports of dense fog or heavy snow, it gave a warning on 38. On 9 days with no dense fog reported,
+it gave a warning on 2.
+
+What fought back: Amazon Bedrock was not enabled for our account, so a fixed text explains the answer, and the page says
+so. AI tools used: Claude Code, and Amazon Polly for the voices.
