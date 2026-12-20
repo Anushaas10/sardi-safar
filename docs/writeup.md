@@ -87,9 +87,10 @@ trip if the forecast has changed.
 
 ## AI tools we used
 
-- **Claude Code** wrote code and documents with us, explained each step, collected the test rows, and put the demo
-  video together.
-- **Amazon Polly** is the computer voice in the demo video and the Hindi voice in the app.
+**Built by Rajai Coders.** We chose the idea, the features and the design, and tested the app.
+
+**AI tools used:** Claude Code (coding assistant, also used for documents, test data and the demo video) and
+Amazon Polly (voices in the video and the app).
 
 Weather data by [Open-Meteo.com](https://open-meteo.com/). Map drawn with MapLibre GL JS.
 

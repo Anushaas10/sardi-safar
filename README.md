@@ -195,9 +195,10 @@ pricing pages and set a budget alert before you share your own copy.
 
 ## AI tools used
 
-- [Claude Code](https://claude.com/claude-code): wrote code and documents with us, explained each step,
-  collected the backtest rows, and put the demo video together.
-- [Amazon Polly](https://aws.amazon.com/polly/): the computer voice in the demo video, and the Hindi voice in the app.
+**Built by Rajai Coders.** We chose the idea, the features and the design, and tested the app.
+
+**AI tools used:** [Claude Code](https://claude.com/claude-code) (coding assistant, also used for documents, test data and the demo video) and
+[Amazon Polly](https://aws.amazon.com/polly/) (voices in the video and the app).
 
 ## Credits
 
