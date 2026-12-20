@@ -195,7 +195,7 @@ pricing pages and set a budget alert before you share your own copy.
 
 ## AI tools used
 
-- [Claude Code](https://claude.com/claude-code): wrote code and documents with us, explained each step, and
+- [Claude Code](https://claude.com/claude-code): wrote code and documents with us, explained each step,
   collected the backtest rows, and put the demo video together.
 - [Amazon Polly](https://aws.amazon.com/polly/): the computer voice in the demo video, and the Hindi voice in the app.
 
