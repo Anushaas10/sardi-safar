@@ -2,7 +2,7 @@
 
 **Rajai Coders** (Anushaa Singh and Aditya) · [Demo video](https://youtu.be/LqeycXhh7iw) · [Live app](https://main.d2j6kr5crptzrl.amplifyapp.com) · [Code](https://github.com/Anushaas10/sardi-safar)
 
-![Delhi to Manali on 30 December 2025: 10 AM is Safe, 6 AM and 8 AM are Avoid](images/answer.jpg)
+![Delhi to Manali on 30 December 2025: 10 AM is Safe, 6 AM and 8 AM are Avoid](https://raw.githubusercontent.com/Anushaas10/sardi-safar/main/docs/images/answer.jpg)
 
 ## The question no weather app answers
 
@@ -27,6 +27,10 @@ four hours later.
 - The whole page works in Hindi, and it can read the answer aloud, for the parent who would rather listen.
 - When every time is dangerous, the sign turns red and says so.
 
+| The risk along the road | The same app in Hindi, on a phone |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/Anushaas10/sardi-safar/main/docs/images/map.jpg" alt="Jammu to Srinagar on 23 January 2026, with the road coloured by risk" width="520"> | <img src="https://raw.githubusercontent.com/Anushaas10/sardi-safar/main/docs/images/hindi-phone.jpg" alt="The Delhi to Manali answer in Hindi" width="215"> |
+
 **Try it in 30 seconds:** open the app, choose "A past day", set 30 December 2025, and press the yellow button.
 
 ## The code decides, the summary explains, the person chooses
@@ -39,6 +43,8 @@ the choice to the traveller. It is an estimate from weather forecasts, not live 
 
 Each trip is one **AWS Step Functions** run:
 
+![Diagram: the page calls API Gateway, which starts a Step Functions run with four steps: route, weather, score and summary](https://raw.githubusercontent.com/Anushaas10/sardi-safar/main/docs/images/aws-trip.png)
+
 1. **Amazon Location Service** finds the driving route, and we mark a point every 20 km.
 2. **AWS Lambda** functions fetch the weather for groups of points, up to five groups at a time.
 3. Each forecast is stored in **Amazon DynamoDB**. A long route can need more than the 256 KB that Step Functions passes
@@ -48,6 +54,10 @@ Each trip is one **AWS Step Functions** run:
 If a step fails, it is tried again. A new trip usually takes 5 to 10 seconds. Around the workflow, **Amazon API Gateway**
 is the front door, **Amazon Polly** is the Hindi voice, and **AWS Amplify Hosting** serves the page. The backend is one
 file for **AWS SAM**, an AWS open-source tool, so one command deploys it. Nothing runs when nobody is using it.
+
+**A real run from our AWS console.** Every step it needed is green. The two white boxes are only for failed trips.
+
+<img src="https://raw.githubusercontent.com/Anushaas10/sardi-safar/main/docs/images/aws-run.jpg" alt="The Step Functions graph of a real trip, with every step it used in green" width="430">
 
 ## Does it work? We checked
 
