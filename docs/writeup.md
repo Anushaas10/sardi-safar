@@ -1,6 +1,6 @@
 # Sardi Safar: find the safest time to leave, before the fog and snow find you
 
-**Rajai Coders** (Anushaa Singh and Aditya) · [Live app](https://main.d2j6kr5crptzrl.amplifyapp.com) · [Code](https://github.com/Anushaas10/sardi-safar)
+**Rajai Coders** (Anushaa Singh and Aditya) · [Demo video](https://youtu.be/LqeycXhh7iw) · [Live app](https://main.d2j6kr5crptzrl.amplifyapp.com) · [Code](https://github.com/Anushaas10/sardi-safar)
 
 ![Delhi to Manali on 30 December 2025: 10 AM is Safe, 6 AM and 8 AM are Avoid](images/answer.jpg)
 

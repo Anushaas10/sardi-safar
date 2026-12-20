@@ -2,7 +2,7 @@
 
 **A winter road-trip planner for north India: find the safest time to leave, before the fog and snow find you.**
 
-### [Try it live](https://main.d2j6kr5crptzrl.amplifyapp.com)
+### [Try it live](https://main.d2j6kr5crptzrl.amplifyapp.com) · [Watch the 3-minute demo](https://youtu.be/LqeycXhh7iw)
 
 Built by **Rajai Coders** for the WeMakeDevs × AWS **Winter Hacks** hackathon, December 2026.
 
